@@ -1,0 +1,212 @@
+[
+ {
+  "trial": 1,
+  "run": "original_stopped",
+  "original_for": "resume_from_log",
+  "order_in_trial": 1,
+  "run_id": "712bc2e9",
+  "exit_code": 75,
+  "wall_s": 7.894,
+  "log": "trial1_original_for_resume.jsonl"
+ },
+ {
+  "trial": 1,
+  "run": "resume_from_log",
+  "original_for": null,
+  "order_in_trial": 1,
+  "run_id": "712bc2e9",
+  "exit_code": 0,
+  "wall_s": 5.028,
+  "log": "trial1_resume.jsonl",
+  "original_log": "trial1_original_for_resume.jsonl"
+ },
+ {
+  "trial": 1,
+  "run": "original_stopped",
+  "original_for": "restart_from_scratch",
+  "order_in_trial": 2,
+  "run_id": "118743ac",
+  "exit_code": 75,
+  "wall_s": 7.903,
+  "log": "trial1_original_for_restart.jsonl"
+ },
+ {
+  "trial": 1,
+  "run": "restart_from_scratch",
+  "original_for": null,
+  "order_in_trial": 2,
+  "run_id": "118743ac",
+  "exit_code": 0,
+  "wall_s": 12.707,
+  "log": "trial1_restart.jsonl",
+  "original_log": "trial1_original_for_restart.jsonl"
+ },
+ {
+  "trial": 2,
+  "run": "original_stopped",
+  "original_for": "restart_from_scratch",
+  "order_in_trial": 1,
+  "run_id": "2eb26ac5",
+  "exit_code": 75,
+  "wall_s": 7.631,
+  "log": "trial2_original_for_restart.jsonl"
+ },
+ {
+  "trial": 2,
+  "run": "restart_from_scratch",
+  "original_for": null,
+  "order_in_trial": 1,
+  "run_id": "2eb26ac5",
+  "exit_code": 0,
+  "wall_s": 12.618,
+  "log": "trial2_restart.jsonl",
+  "original_log": "trial2_original_for_restart.jsonl"
+ },
+ {
+  "trial": 2,
+  "run": "original_stopped",
+  "original_for": "resume_from_log",
+  "order_in_trial": 2,
+  "run_id": "d15b12df",
+  "exit_code": 75,
+  "wall_s": 7.829,
+  "log": "trial2_original_for_resume.jsonl"
+ },
+ {
+  "trial": 2,
+  "run": "resume_from_log",
+  "original_for": null,
+  "order_in_trial": 2,
+  "run_id": "d15b12df",
+  "exit_code": 0,
+  "wall_s": 4.909,
+  "log": "trial2_resume.jsonl",
+  "original_log": "trial2_original_for_resume.jsonl"
+ },
+ {
+  "trial": 3,
+  "run": "original_stopped",
+  "original_for": "resume_from_log",
+  "order_in_trial": 1,
+  "run_id": "f1cece43",
+  "exit_code": 75,
+  "wall_s": 7.627,
+  "log": "trial3_original_for_resume.jsonl"
+ },
+ {
+  "trial": 3,
+  "run": "resume_from_log",
+  "original_for": null,
+  "order_in_trial": 1,
+  "run_id": "f1cece43",
+  "exit_code": 0,
+  "wall_s": 4.53,
+  "log": "trial3_resume.jsonl",
+  "original_log": "trial3_original_for_resume.jsonl"
+ },
+ {
+  "trial": 3,
+  "run": "original_stopped",
+  "original_for": "restart_from_scratch",
+  "order_in_trial": 2,
+  "run_id": "6ebe6085",
+  "exit_code": 75,
+  "wall_s": 7.449,
+  "log": "trial3_original_for_restart.jsonl"
+ },
+ {
+  "trial": 3,
+  "run": "restart_from_scratch",
+  "original_for": null,
+  "order_in_trial": 2,
+  "run_id": "6ebe6085",
+  "exit_code": 0,
+  "wall_s": 13.432,
+  "log": "trial3_restart.jsonl",
+  "original_log": "trial3_original_for_restart.jsonl"
+ },
+ {
+  "trial": 4,
+  "run": "original_stopped",
+  "original_for": "restart_from_scratch",
+  "order_in_trial": 1,
+  "run_id": "64cd4b9f",
+  "exit_code": 75,
+  "wall_s": 13.716,
+  "log": "trial4_original_for_restart.jsonl"
+ },
+ {
+  "trial": 4,
+  "run": "restart_from_scratch",
+  "original_for": null,
+  "order_in_trial": 1,
+  "run_id": "64cd4b9f",
+  "exit_code": 0,
+  "wall_s": 29.262,
+  "log": "trial4_restart.jsonl",
+  "original_log": "trial4_original_for_restart.jsonl"
+ },
+ {
+  "trial": 4,
+  "run": "original_stopped",
+  "original_for": "resume_from_log",
+  "order_in_trial": 2,
+  "run_id": "5d027125",
+  "exit_code": 75,
+  "wall_s": 15.485,
+  "log": "trial4_original_for_resume.jsonl"
+ },
+ {
+  "trial": 4,
+  "run": "resume_from_log",
+  "original_for": null,
+  "order_in_trial": 2,
+  "run_id": "5d027125",
+  "exit_code": 0,
+  "wall_s": 10.611,
+  "log": "trial4_resume.jsonl",
+  "original_log": "trial4_original_for_resume.jsonl"
+ },
+ {
+  "trial": 5,
+  "run": "original_stopped",
+  "original_for": "resume_from_log",
+  "order_in_trial": 1,
+  "run_id": "13fa028e",
+  "exit_code": 75,
+  "wall_s": 11.679,
+  "log": "trial5_original_for_resume.jsonl"
+ },
+ {
+  "trial": 5,
+  "run": "resume_from_log",
+  "original_for": null,
+  "order_in_trial": 1,
+  "run_id": "13fa028e",
+  "exit_code": 0,
+  "wall_s": 7.416,
+  "log": "trial5_resume.jsonl",
+  "original_log": "trial5_original_for_resume.jsonl"
+ },
+ {
+  "trial": 5,
+  "run": "original_stopped",
+  "original_for": "restart_from_scratch",
+  "order_in_trial": 2,
+  "run_id": "10c148cd",
+  "exit_code": 75,
+  "wall_s": 7.983,
+  "log": "trial5_original_for_restart.jsonl"
+ },
+ {
+  "trial": 5,
+  "run": "restart_from_scratch",
+  "original_for": null,
+  "order_in_trial": 2,
+  "run_id": "10c148cd",
+  "exit_code": 0,
+  "wall_s": 12.727,
+  "log": "trial5_restart.jsonl",
+  "original_log": "trial5_original_for_restart.jsonl"
+ }
+]

@@ -1,0 +1,761 @@
+model,caching,trial,run,original_for,step,type,name,start_s,end_s,input_tokens,uncached_input_tokens,cache_write_tokens,cache_read_tokens,output_tokens,cost_usd,status,attempts,tools_requested,stop_reason,detail,duration_s
+claude-opus-4-6,off,1,original_stopped,both,,other,process start-up,0.0,0.1326,,,,,,,,,,,,0.1326
+claude-opus-4-6,off,1,original_stopped,both,1,model_call,,0.1354,2.1799,547,547,0,0,67,0.00441,ok,1,open_vault,tool_use,I'll start by opening the first vault with key `0-5eed`.,2.0445
+claude-opus-4-6,off,1,original_stopped,both,1,tool_call,open_vault,2.1815,2.4229,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2414
+claude-opus-4-6,off,1,original_stopped,both,2,model_call,,2.4243,4.4014,654,654,0,0,65,0.004895,ok,1,open_vault,tool_use,Vault 0: 575 coins. Moving to the next vault.,1.9771
+claude-opus-4-6,off,1,original_stopped,both,2,tool_call,open_vault,4.4039,4.6495,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2456
+claude-opus-4-6,off,1,original_stopped,both,3,model_call,,4.6507,6.5903,758,758,0,0,70,0.00554,ok,1,open_vault,tool_use,"Vault 1: 647 coins. Running total: 1,222. Moving on.",1.9396
+claude-opus-4-6,off,1,original_stopped,both,3,tool_call,open_vault,6.5924,6.8314,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.239
+claude-opus-4-6,off,1,original_stopped,both,4,model_call,,6.8331,8.5437,867,867,0,0,70,0.006085,ok,1,open_vault,tool_use,"Vault 2: 435 coins. Running total: 1,657. Moving on.",1.7106
+claude-opus-4-6,off,1,original_stopped,both,4,tool_call,open_vault,8.546,8.8194,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2734
+claude-opus-4-6,off,1,original_stopped,both,5,model_call,,8.8213,10.4844,975,975,0,0,69,0.0066,ok,1,open_vault,tool_use,"Vault 3: 696 coins. Running total: 2,353. Moving on.",1.663
+claude-opus-4-6,off,1,original_stopped,both,5,tool_call,open_vault,10.4869,10.7201,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2333
+claude-opus-4-6,off,1,original_stopped,both,6,model_call,,10.7216,12.3704,1082,1082,0,0,69,0.007135,ok,1,open_vault,tool_use,"Vault 4: 432 coins. Running total: 2,785. Moving on.",1.6488
+claude-opus-4-6,off,1,original_stopped,both,6,tool_call,open_vault,12.3726,12.6114,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2387
+claude-opus-4-6,off,1,resume_from_log,,,other,process start-up,0.0,0.0973,,,,,,,,,,,,0.0973
+claude-opus-4-6,off,1,resume_from_log,,,replay,log replay,0.0979,0.0982,,,,,,,,,,,,0.0004
+claude-opus-4-6,off,1,resume_from_log,,7,model_call,,0.0995,1.8683,1191,1191,0,0,71,0.00773,ok,1,open_vault,tool_use,"Vault 5: 219 coins. Running total: 3,004. Moving on.",1.7688
+claude-opus-4-6,off,1,resume_from_log,,7,tool_call,open_vault,1.8703,2.1157,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2454
+claude-opus-4-6,off,1,resume_from_log,,8,model_call,,2.1167,3.7129,1301,1301,0,0,70,0.008255,ok,1,open_vault,tool_use,"Vault 6: 114 coins. Running total: 3,118. Moving on.",1.5962
+claude-opus-4-6,off,1,resume_from_log,,8,tool_call,open_vault,3.7146,3.9606,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2461
+claude-opus-4-6,off,1,resume_from_log,,9,model_call,,3.9618,5.9278,1404,1404,0,0,83,0.009095,ok,1,submit_total,tool_use,"Vault 7: 865 coins. Running total: 3,983. This is the last vault (next_key is null). Now I'll submit the total.",1.966
+claude-opus-4-6,off,1,resume_from_log,,9,tool_call,submit_total,5.9299,5.9299,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-4-6,off,1,resume_from_log,,10,model_call,,5.9308,7.5922,1519,1519,0,0,19,0.00807,ok,1,,end_turn,"The total number of coins across the entire vault chain is **3,983**.",1.6615
+claude-opus-4-6,off,1,restart_from_scratch,,,other,process start-up,0.0,0.127,,,,,,,,,,,,0.127
+claude-opus-4-6,off,1,restart_from_scratch,,1,model_call,,0.1294,2.3946,547,547,0,0,67,0.00441,ok,1,open_vault,tool_use,I'll start by opening the first vault with key `0-5eed`.,2.2652
+claude-opus-4-6,off,1,restart_from_scratch,,1,tool_call,open_vault,2.3967,2.6334,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2367
+claude-opus-4-6,off,1,restart_from_scratch,,2,model_call,,2.635,4.5754,654,654,0,0,65,0.004895,ok,1,open_vault,tool_use,Vault 0: 575 coins. Moving to the next vault.,1.9404
+claude-opus-4-6,off,1,restart_from_scratch,,2,tool_call,open_vault,4.5775,4.8255,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.248
+claude-opus-4-6,off,1,restart_from_scratch,,3,model_call,,4.8273,6.7593,758,758,0,0,70,0.00554,ok,1,open_vault,tool_use,"Vault 1: 647 coins. Running total: 1,222. Moving on.",1.932
+claude-opus-4-6,off,1,restart_from_scratch,,3,tool_call,open_vault,6.7619,7.0434,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2815
+claude-opus-4-6,off,1,restart_from_scratch,,4,model_call,,7.0448,8.8104,867,867,0,0,70,0.006085,ok,1,open_vault,tool_use,"Vault 2: 435 coins. Running total: 1,657. Moving on.",1.7656
+claude-opus-4-6,off,1,restart_from_scratch,,4,tool_call,open_vault,8.8131,9.0741,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2611
+claude-opus-4-6,off,1,restart_from_scratch,,5,model_call,,9.0762,11.167,975,975,0,0,69,0.0066,ok,1,open_vault,tool_use,"Vault 3: 696 coins. Running total: 2,353. Moving on.",2.0908
+claude-opus-4-6,off,1,restart_from_scratch,,5,tool_call,open_vault,11.169,11.4341,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2651
+claude-opus-4-6,off,1,restart_from_scratch,,6,model_call,,11.436,13.1405,1082,1082,0,0,69,0.007135,ok,1,open_vault,tool_use,"Vault 4: 432 coins. Running total: 2,785. Moving on.",1.7045
+claude-opus-4-6,off,1,restart_from_scratch,,6,tool_call,open_vault,13.1428,13.3802,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2374
+claude-opus-4-6,off,1,restart_from_scratch,,7,model_call,,13.3817,15.8329,1191,1191,0,0,71,0.00773,ok,1,open_vault,tool_use,"Vault 5: 219 coins. Running total: 3,004. Moving on.",2.4512
+claude-opus-4-6,off,1,restart_from_scratch,,7,tool_call,open_vault,15.8353,16.1091,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2738
+claude-opus-4-6,off,1,restart_from_scratch,,8,model_call,,16.1103,18.1721,1301,1301,0,0,70,0.008255,ok,1,open_vault,tool_use,"Vault 6: 114 coins. Running total: 3,118. Moving on.",2.0618
+claude-opus-4-6,off,1,restart_from_scratch,,8,tool_call,open_vault,18.174,18.4288,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2549
+claude-opus-4-6,off,1,restart_from_scratch,,9,model_call,,18.4304,20.39,1404,1404,0,0,83,0.009095,ok,1,submit_total,tool_use,"Vault 7: 865 coins. Running total: 3,983. This is the last vault (next_key is null). Now I'll submit the total.",1.9596
+claude-opus-4-6,off,1,restart_from_scratch,,9,tool_call,submit_total,20.3919,20.3919,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-4-6,off,1,restart_from_scratch,,10,model_call,,20.3932,21.979,1519,1519,0,0,19,0.00807,ok,1,,end_turn,"The total number of coins across the entire vault chain is **3,983**.",1.5859
+claude-opus-4-6,off,2,original_stopped,both,,other,process start-up,0.0,0.0964,,,,,,,,,,,,0.0964
+claude-opus-4-6,off,2,original_stopped,both,1,model_call,,0.099,2.1554,547,547,0,0,67,0.00441,ok,1,open_vault,tool_use,I'll start by opening the first vault with key `0-5eed`.,2.0564
+claude-opus-4-6,off,2,original_stopped,both,1,tool_call,open_vault,2.1571,2.4171,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2599
+claude-opus-4-6,off,2,original_stopped,both,2,model_call,,2.4188,4.3207,654,654,0,0,65,0.004895,ok,1,open_vault,tool_use,Vault 0: 575 coins. Moving to the next vault.,1.9019
+claude-opus-4-6,off,2,original_stopped,both,2,tool_call,open_vault,4.3236,4.5499,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2263
+claude-opus-4-6,off,2,original_stopped,both,3,model_call,,4.5513,6.5477,758,758,0,0,70,0.00554,ok,1,open_vault,tool_use,"Vault 1: 647 coins. Running total: 1,222. Moving on.",1.9964
+claude-opus-4-6,off,2,original_stopped,both,3,tool_call,open_vault,6.5513,6.8222,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2709
+claude-opus-4-6,off,2,original_stopped,both,4,model_call,,6.8234,8.4295,867,867,0,0,70,0.006085,ok,1,open_vault,tool_use,"Vault 2: 435 coins. Running total: 1,657. Moving on.",1.6061
+claude-opus-4-6,off,2,original_stopped,both,4,tool_call,open_vault,8.4314,8.68,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2486
+claude-opus-4-6,off,2,original_stopped,both,5,model_call,,8.6816,10.6021,975,975,0,0,69,0.0066,ok,1,open_vault,tool_use,"Vault 3: 696 coins. Running total: 2,353. Moving on.",1.9205
+claude-opus-4-6,off,2,original_stopped,both,5,tool_call,open_vault,10.6044,10.8518,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2475
+claude-opus-4-6,off,2,original_stopped,both,6,model_call,,10.8536,12.6807,1082,1082,0,0,69,0.007135,ok,1,open_vault,tool_use,"Vault 4: 432 coins. Running total: 2,785. Moving on.",1.8271
+claude-opus-4-6,off,2,original_stopped,both,6,tool_call,open_vault,12.6829,12.9238,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2409
+claude-opus-4-6,off,2,restart_from_scratch,,,other,process start-up,0.0,0.1347,,,,,,,,,,,,0.1347
+claude-opus-4-6,off,2,restart_from_scratch,,1,model_call,,0.1497,2.2505,547,547,0,0,67,0.00441,ok,1,open_vault,tool_use,I'll start by opening the first vault with key `0-5eed`.,2.1009
+claude-opus-4-6,off,2,restart_from_scratch,,1,tool_call,open_vault,2.2523,2.4916,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2393
+claude-opus-4-6,off,2,restart_from_scratch,,2,model_call,,2.4933,4.3754,654,654,0,0,65,0.004895,ok,1,open_vault,tool_use,Vault 0: 575 coins. Moving to the next vault.,1.8821
+claude-opus-4-6,off,2,restart_from_scratch,,2,tool_call,open_vault,4.3793,4.6075,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2282
+claude-opus-4-6,off,2,restart_from_scratch,,3,model_call,,4.6095,6.4775,758,758,0,0,70,0.00554,ok,1,open_vault,tool_use,"Vault 1: 647 coins. Running total: 1,222. Moving on.",1.868
+claude-opus-4-6,off,2,restart_from_scratch,,3,tool_call,open_vault,6.4799,6.7415,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2615
+claude-opus-4-6,off,2,restart_from_scratch,,4,model_call,,6.7432,8.5791,867,867,0,0,70,0.006085,ok,1,open_vault,tool_use,"Vault 2: 435 coins. Running total: 1,657. Moving on.",1.8359
+claude-opus-4-6,off,2,restart_from_scratch,,4,tool_call,open_vault,8.581,8.8321,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2511
+claude-opus-4-6,off,2,restart_from_scratch,,5,model_call,,8.8339,10.4717,975,975,0,0,69,0.0066,ok,1,open_vault,tool_use,"Vault 3: 696 coins. Running total: 2,353. Moving on.",1.6378
+claude-opus-4-6,off,2,restart_from_scratch,,5,tool_call,open_vault,10.4737,10.7619,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2882
+claude-opus-4-6,off,2,restart_from_scratch,,6,model_call,,10.7634,12.4229,1082,1082,0,0,69,0.007135,ok,1,open_vault,tool_use,"Vault 4: 432 coins. Running total: 2,785. Moving on.",1.6595
+claude-opus-4-6,off,2,restart_from_scratch,,6,tool_call,open_vault,12.4249,12.6657,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2408
+claude-opus-4-6,off,2,restart_from_scratch,,7,model_call,,12.6668,14.4168,1191,1191,0,0,71,0.00773,ok,1,open_vault,tool_use,"Vault 5: 219 coins. Running total: 3,004. Moving on.",1.7499
+claude-opus-4-6,off,2,restart_from_scratch,,7,tool_call,open_vault,14.419,14.6566,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2377
+claude-opus-4-6,off,2,restart_from_scratch,,8,model_call,,14.658,16.4496,1301,1301,0,0,70,0.008255,ok,1,open_vault,tool_use,"Vault 6: 114 coins. Running total: 3,118. Moving on.",1.7916
+claude-opus-4-6,off,2,restart_from_scratch,,8,tool_call,open_vault,16.4518,16.6901,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2383
+claude-opus-4-6,off,2,restart_from_scratch,,9,model_call,,16.6919,18.8717,1404,1404,0,0,83,0.009095,ok,1,submit_total,tool_use,"Vault 7: 865 coins. Running total: 3,983. This is the last vault (next_key is null). Now I'll submit the total.",2.1798
+claude-opus-4-6,off,2,restart_from_scratch,,9,tool_call,submit_total,18.8738,18.8738,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-4-6,off,2,restart_from_scratch,,10,model_call,,18.8749,20.5962,1519,1519,0,0,19,0.00807,ok,1,,end_turn,"The total number of coins across the entire vault chain is **3,983**.",1.7213
+claude-opus-4-6,off,2,resume_from_log,,,other,process start-up,0.0,0.091,,,,,,,,,,,,0.091
+claude-opus-4-6,off,2,resume_from_log,,,replay,log replay,0.0915,0.0918,,,,,,,,,,,,0.0003
+claude-opus-4-6,off,2,resume_from_log,,7,model_call,,0.0932,1.6974,1191,1191,0,0,71,0.00773,ok,1,open_vault,tool_use,"Vault 5: 219 coins. Running total: 3,004. Moving on.",1.6042
+claude-opus-4-6,off,2,resume_from_log,,7,tool_call,open_vault,1.6992,1.9657,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2666
+claude-opus-4-6,off,2,resume_from_log,,8,model_call,,1.9672,3.5598,1301,1301,0,0,70,0.008255,ok,1,open_vault,tool_use,"Vault 6: 114 coins. Running total: 3,118. Moving on.",1.5926
+claude-opus-4-6,off,2,resume_from_log,,8,tool_call,open_vault,3.5618,3.8019,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2401
+claude-opus-4-6,off,2,resume_from_log,,9,model_call,,3.8032,6.0322,1404,1404,0,0,83,0.009095,ok,1,submit_total,tool_use,"Vault 7: 865 coins. Running total: 3,983. This is the last vault (next_key is null). Now I'll submit the total.",2.229
+claude-opus-4-6,off,2,resume_from_log,,9,tool_call,submit_total,6.0347,6.0347,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-4-6,off,2,resume_from_log,,10,model_call,,6.0353,7.7314,1519,1519,0,0,19,0.00807,ok,1,,end_turn,"The total number of coins across the entire vault chain is **3,983**.",1.6961
+claude-opus-4-6,off,3,original_stopped,both,,other,process start-up,0.0,0.0989,,,,,,,,,,,,0.0989
+claude-opus-4-6,off,3,original_stopped,both,1,model_call,,0.1014,2.1509,547,547,0,0,67,0.00441,ok,1,open_vault,tool_use,I'll start by opening the first vault with key `0-5eed`.,2.0495
+claude-opus-4-6,off,3,original_stopped,both,1,tool_call,open_vault,2.1531,2.4261,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2731
+claude-opus-4-6,off,3,original_stopped,both,2,model_call,,2.4277,4.2941,654,654,0,0,65,0.004895,ok,1,open_vault,tool_use,Vault 0: 575 coins. Moving to the next vault.,1.8665
+claude-opus-4-6,off,3,original_stopped,both,2,tool_call,open_vault,4.2961,4.5212,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2251
+claude-opus-4-6,off,3,original_stopped,both,3,model_call,,4.5227,6.3021,758,758,0,0,70,0.00554,ok,1,open_vault,tool_use,"Vault 1: 647 coins. Running total: 1,222. Moving on.",1.7794
+claude-opus-4-6,off,3,original_stopped,both,3,tool_call,open_vault,6.3046,6.5295,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2249
+claude-opus-4-6,off,3,original_stopped,both,4,model_call,,6.5309,8.2557,867,867,0,0,70,0.006085,ok,1,open_vault,tool_use,"Vault 2: 435 coins. Running total: 1,657. Moving on.",1.7248
+claude-opus-4-6,off,3,original_stopped,both,4,tool_call,open_vault,8.2578,8.5854,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.3275
+claude-opus-4-6,off,3,original_stopped,both,5,model_call,,8.5872,10.3692,975,975,0,0,69,0.0066,ok,1,open_vault,tool_use,"Vault 3: 696 coins. Running total: 2,353. Moving on.",1.782
+claude-opus-4-6,off,3,original_stopped,both,5,tool_call,open_vault,10.3713,10.5926,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2213
+claude-opus-4-6,off,3,original_stopped,both,6,model_call,,10.5944,12.2665,1082,1082,0,0,69,0.007135,ok,1,open_vault,tool_use,"Vault 4: 432 coins. Running total: 2,785. Moving on.",1.6721
+claude-opus-4-6,off,3,original_stopped,both,6,tool_call,open_vault,12.2687,12.5101,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2414
+claude-opus-4-6,off,3,resume_from_log,,,other,process start-up,0.0,0.0996,,,,,,,,,,,,0.0996
+claude-opus-4-6,off,3,resume_from_log,,,replay,log replay,0.1001,0.1004,,,,,,,,,,,,0.0004
+claude-opus-4-6,off,3,resume_from_log,,7,model_call,,0.1019,2.1911,1191,1191,0,0,71,0.00773,ok,1,open_vault,tool_use,"Vault 5: 219 coins. Running total: 3,004. Moving on.",2.0892
+claude-opus-4-6,off,3,resume_from_log,,7,tool_call,open_vault,2.1931,2.4319,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2389
+claude-opus-4-6,off,3,resume_from_log,,8,model_call,,2.434,4.0114,1301,1301,0,0,70,0.008255,ok,1,open_vault,tool_use,"Vault 6: 114 coins. Running total: 3,118. Moving on.",1.5773
+claude-opus-4-6,off,3,resume_from_log,,8,tool_call,open_vault,4.0136,4.2833,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2698
+claude-opus-4-6,off,3,resume_from_log,,9,model_call,,4.2848,6.2561,1404,1404,0,0,83,0.009095,ok,1,submit_total,tool_use,"Vault 7: 865 coins. Running total: 3,983. This is the last vault (next_key is null). Now I'll submit the total.",1.9713
+claude-opus-4-6,off,3,resume_from_log,,9,tool_call,submit_total,6.2585,6.2585,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-4-6,off,3,resume_from_log,,10,model_call,,6.2598,8.0715,1519,1519,0,0,19,0.00807,ok,1,,end_turn,"The total number of coins across the entire vault chain is **3,983**.",1.8117
+claude-opus-4-6,off,3,restart_from_scratch,,,other,process start-up,0.0,0.1118,,,,,,,,,,,,0.1118
+claude-opus-4-6,off,3,restart_from_scratch,,1,model_call,,0.114,2.1233,547,547,0,0,67,0.00441,ok,1,open_vault,tool_use,I'll start by opening the first vault with key `0-5eed`.,2.0094
+claude-opus-4-6,off,3,restart_from_scratch,,1,tool_call,open_vault,2.1259,2.3706,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2447
+claude-opus-4-6,off,3,restart_from_scratch,,2,model_call,,2.3726,4.6146,654,654,0,0,65,0.004895,ok,1,open_vault,tool_use,Vault 0: 575 coins. Moving to the next vault.,2.242
+claude-opus-4-6,off,3,restart_from_scratch,,2,tool_call,open_vault,4.6165,4.8697,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2531
+claude-opus-4-6,off,3,restart_from_scratch,,3,model_call,,4.8712,7.1258,758,758,0,0,70,0.00554,ok,1,open_vault,tool_use,"Vault 1: 647 coins. Running total: 1,222. Moving on.",2.2546
+claude-opus-4-6,off,3,restart_from_scratch,,3,tool_call,open_vault,7.1277,7.3733,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2457
+claude-opus-4-6,off,3,restart_from_scratch,,4,model_call,,7.3748,9.1846,867,867,0,0,70,0.006085,ok,1,open_vault,tool_use,"Vault 2: 435 coins. Running total: 1,657. Moving on.",1.8099
+claude-opus-4-6,off,3,restart_from_scratch,,4,tool_call,open_vault,9.1866,9.4793,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2927
+claude-opus-4-6,off,3,restart_from_scratch,,5,model_call,,9.4811,11.1151,975,975,0,0,69,0.0066,ok,1,open_vault,tool_use,"Vault 3: 696 coins. Running total: 2,353. Moving on.",1.6339
+claude-opus-4-6,off,3,restart_from_scratch,,5,tool_call,open_vault,11.1227,11.3603,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2376
+claude-opus-4-6,off,3,restart_from_scratch,,6,model_call,,11.3618,13.0131,1082,1082,0,0,69,0.007135,ok,1,open_vault,tool_use,"Vault 4: 432 coins. Running total: 2,785. Moving on.",1.6514
+claude-opus-4-6,off,3,restart_from_scratch,,6,tool_call,open_vault,13.0153,13.2574,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.242
+claude-opus-4-6,off,3,restart_from_scratch,,7,model_call,,13.259,14.9278,1191,1191,0,0,71,0.00773,ok,1,open_vault,tool_use,"Vault 5: 219 coins. Running total: 3,004. Moving on.",1.6688
+claude-opus-4-6,off,3,restart_from_scratch,,7,tool_call,open_vault,14.9295,15.182,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2524
+claude-opus-4-6,off,3,restart_from_scratch,,8,model_call,,15.1833,16.8566,1301,1301,0,0,70,0.008255,ok,1,open_vault,tool_use,"Vault 6: 114 coins. Running total: 3,118. Moving on.",1.6733
+claude-opus-4-6,off,3,restart_from_scratch,,8,tool_call,open_vault,16.8584,17.1019,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2436
+claude-opus-4-6,off,3,restart_from_scratch,,9,model_call,,17.1046,19.0045,1404,1404,0,0,83,0.009095,ok,1,submit_total,tool_use,"Vault 7: 865 coins. Running total: 3,983. This is the last vault (next_key is null). Now I'll submit the total.",1.8998
+claude-opus-4-6,off,3,restart_from_scratch,,9,tool_call,submit_total,19.0063,19.0063,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-4-6,off,3,restart_from_scratch,,10,model_call,,19.0073,20.7523,1519,1519,0,0,19,0.00807,ok,1,,end_turn,"The total number of coins across the entire vault chain is **3,983**.",1.745
+claude-opus-4-6,off,4,original_stopped,both,,other,process start-up,0.0,0.1254,,,,,,,,,,,,0.1254
+claude-opus-4-6,off,4,original_stopped,both,1,model_call,,0.1277,2.1262,547,547,0,0,67,0.00441,ok,1,open_vault,tool_use,I'll start by opening the first vault with key `0-5eed`.,1.9985
+claude-opus-4-6,off,4,original_stopped,both,1,tool_call,open_vault,2.1283,2.4168,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2885
+claude-opus-4-6,off,4,original_stopped,both,2,model_call,,2.4183,5.1419,654,654,0,0,65,0.004895,ok,1,open_vault,tool_use,Vault 0: 575 coins. Moving to the next vault.,2.7236
+claude-opus-4-6,off,4,original_stopped,both,2,tool_call,open_vault,5.1449,5.3839,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2389
+claude-opus-4-6,off,4,original_stopped,both,3,model_call,,5.3857,7.2388,758,758,0,0,70,0.00554,ok,1,open_vault,tool_use,"Vault 1: 647 coins. Running total: 1,222. Moving on.",1.8531
+claude-opus-4-6,off,4,original_stopped,both,3,tool_call,open_vault,7.2408,7.4851,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2443
+claude-opus-4-6,off,4,original_stopped,both,4,model_call,,7.487,9.2745,867,867,0,0,70,0.006085,ok,1,open_vault,tool_use,"Vault 2: 435 coins. Running total: 1,657. Moving on.",1.7876
+claude-opus-4-6,off,4,original_stopped,both,4,tool_call,open_vault,9.2767,9.532,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2553
+claude-opus-4-6,off,4,original_stopped,both,5,model_call,,9.5339,11.638,975,975,0,0,69,0.0066,ok,1,open_vault,tool_use,"Vault 3: 696 coins. Running total: 2,353. Moving on.",2.1041
+claude-opus-4-6,off,4,original_stopped,both,5,tool_call,open_vault,11.6405,11.878,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2375
+claude-opus-4-6,off,4,original_stopped,both,6,model_call,,11.8796,13.4958,1082,1082,0,0,69,0.007135,ok,1,open_vault,tool_use,"Vault 4: 432 coins. Running total: 2,785. Moving on.",1.6163
+claude-opus-4-6,off,4,original_stopped,both,6,tool_call,open_vault,13.4983,13.7359,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2376
+claude-opus-4-6,off,4,restart_from_scratch,,,other,process start-up,0.0,0.1123,,,,,,,,,,,,0.1123
+claude-opus-4-6,off,4,restart_from_scratch,,1,model_call,,0.1142,2.0322,547,547,0,0,67,0.00441,ok,1,open_vault,tool_use,I'll start by opening the first vault with key `0-5eed`.,1.9181
+claude-opus-4-6,off,4,restart_from_scratch,,1,tool_call,open_vault,2.0338,2.2735,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2397
+claude-opus-4-6,off,4,restart_from_scratch,,2,model_call,,2.2745,4.2503,654,654,0,0,65,0.004895,ok,1,open_vault,tool_use,Vault 0: 575 coins. Moving to the next vault.,1.9758
+claude-opus-4-6,off,4,restart_from_scratch,,2,tool_call,open_vault,4.2517,4.4892,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2375
+claude-opus-4-6,off,4,restart_from_scratch,,3,model_call,,4.4903,6.486,758,758,0,0,70,0.00554,ok,1,open_vault,tool_use,"Vault 1: 647 coins. Running total: 1,222. Moving on.",1.9958
+claude-opus-4-6,off,4,restart_from_scratch,,3,tool_call,open_vault,6.4877,6.7541,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2664
+claude-opus-4-6,off,4,restart_from_scratch,,4,model_call,,6.7552,8.3762,867,867,0,0,70,0.006085,ok,1,open_vault,tool_use,"Vault 2: 435 coins. Running total: 1,657. Moving on.",1.621
+claude-opus-4-6,off,4,restart_from_scratch,,4,tool_call,open_vault,8.3778,8.6515,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2738
+claude-opus-4-6,off,4,restart_from_scratch,,5,model_call,,8.6528,10.3411,975,975,0,0,69,0.0066,ok,1,open_vault,tool_use,"Vault 3: 696 coins. Running total: 2,353. Moving on.",1.6883
+claude-opus-4-6,off,4,restart_from_scratch,,5,tool_call,open_vault,10.343,10.6068,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2638
+claude-opus-4-6,off,4,restart_from_scratch,,6,model_call,,10.6082,12.2317,1082,1082,0,0,69,0.007135,ok,1,open_vault,tool_use,"Vault 4: 432 coins. Running total: 2,785. Moving on.",1.6234
+claude-opus-4-6,off,4,restart_from_scratch,,6,tool_call,open_vault,12.2342,12.4725,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2383
+claude-opus-4-6,off,4,restart_from_scratch,,7,model_call,,12.4742,14.1802,1191,1191,0,0,71,0.00773,ok,1,open_vault,tool_use,"Vault 5: 219 coins. Running total: 3,004. Moving on.",1.706
+claude-opus-4-6,off,4,restart_from_scratch,,7,tool_call,open_vault,14.182,14.4215,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2395
+claude-opus-4-6,off,4,restart_from_scratch,,8,model_call,,14.4234,15.9387,1301,1301,0,0,70,0.008255,ok,1,open_vault,tool_use,"Vault 6: 114 coins. Running total: 3,118. Moving on.",1.5153
+claude-opus-4-6,off,4,restart_from_scratch,,8,tool_call,open_vault,15.9408,16.1828,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.242
+claude-opus-4-6,off,4,restart_from_scratch,,9,model_call,,16.1844,18.3732,1404,1404,0,0,83,0.009095,ok,1,submit_total,tool_use,"Vault 7: 865 coins. Running total: 3,983. This is the last vault (next_key is null). Now I'll submit the total.",2.1888
+claude-opus-4-6,off,4,restart_from_scratch,,9,tool_call,submit_total,18.3752,18.3752,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-4-6,off,4,restart_from_scratch,,10,model_call,,18.3764,20.0684,1519,1519,0,0,19,0.00807,ok,1,,end_turn,"The total number of coins across the entire vault chain is **3,983**.",1.692
+claude-opus-4-6,off,4,resume_from_log,,,other,process start-up,0.0,0.1015,,,,,,,,,,,,0.1015
+claude-opus-4-6,off,4,resume_from_log,,,replay,log replay,0.1021,0.1024,,,,,,,,,,,,0.0003
+claude-opus-4-6,off,4,resume_from_log,,7,model_call,,0.1048,1.8905,1191,1191,0,0,71,0.00773,ok,1,open_vault,tool_use,"Vault 5: 219 coins. Running total: 3,004. Moving on.",1.7857
+claude-opus-4-6,off,4,resume_from_log,,7,tool_call,open_vault,1.8922,2.1706,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2784
+claude-opus-4-6,off,4,resume_from_log,,8,model_call,,2.1727,3.7672,1301,1301,0,0,70,0.008255,ok,1,open_vault,tool_use,"Vault 6: 114 coins. Running total: 3,118. Moving on.",1.5945
+claude-opus-4-6,off,4,resume_from_log,,8,tool_call,open_vault,3.7692,4.0062,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2371
+claude-opus-4-6,off,4,resume_from_log,,9,model_call,,4.0074,5.9776,1404,1404,0,0,83,0.009095,ok,1,submit_total,tool_use,"Vault 7: 865 coins. Running total: 3,983. This is the last vault (next_key is null). Now I'll submit the total.",1.9702
+claude-opus-4-6,off,4,resume_from_log,,9,tool_call,submit_total,5.9796,5.9796,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-4-6,off,4,resume_from_log,,10,model_call,,5.981,7.5622,1519,1519,0,0,19,0.00807,ok,1,,end_turn,"The total number of coins across the entire vault chain is **3,983**.",1.5812
+claude-opus-4-6,off,5,original_stopped,both,,other,process start-up,0.0,0.1338,,,,,,,,,,,,0.1338
+claude-opus-4-6,off,5,original_stopped,both,1,model_call,,0.1366,2.1044,547,547,0,0,67,0.00441,ok,1,open_vault,tool_use,I'll start by opening the first vault with key `0-5eed`.,1.9678
+claude-opus-4-6,off,5,original_stopped,both,1,tool_call,open_vault,2.1064,2.4076,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.3012
+claude-opus-4-6,off,5,original_stopped,both,2,model_call,,2.4092,4.3757,654,654,0,0,65,0.004895,ok,1,open_vault,tool_use,Vault 0: 575 coins. Moving to the next vault.,1.9665
+claude-opus-4-6,off,5,original_stopped,both,2,tool_call,open_vault,4.3775,4.6454,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2678
+claude-opus-4-6,off,5,original_stopped,both,3,model_call,,4.6469,6.7798,758,758,0,0,70,0.00554,ok,1,open_vault,tool_use,"Vault 1: 647 coins. Running total: 1,222. Moving on.",2.1329
+claude-opus-4-6,off,5,original_stopped,both,3,tool_call,open_vault,6.7819,7.0291,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2472
+claude-opus-4-6,off,5,original_stopped,both,4,model_call,,7.0308,8.6725,867,867,0,0,70,0.006085,ok,1,open_vault,tool_use,"Vault 2: 435 coins. Running total: 1,657. Moving on.",1.6417
+claude-opus-4-6,off,5,original_stopped,both,4,tool_call,open_vault,8.6751,8.939,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2639
+claude-opus-4-6,off,5,original_stopped,both,5,model_call,,8.9408,10.6885,975,975,0,0,69,0.0066,ok,1,open_vault,tool_use,"Vault 3: 696 coins. Running total: 2,353. Moving on.",1.7477
+claude-opus-4-6,off,5,original_stopped,both,5,tool_call,open_vault,10.6902,10.8967,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2065
+claude-opus-4-6,off,5,original_stopped,both,6,model_call,,10.8982,12.6522,1082,1082,0,0,69,0.007135,ok,1,open_vault,tool_use,"Vault 4: 432 coins. Running total: 2,785. Moving on.",1.754
+claude-opus-4-6,off,5,original_stopped,both,6,tool_call,open_vault,12.6546,12.899,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2445
+claude-opus-4-6,off,5,resume_from_log,,,other,process start-up,0.0,0.1102,,,,,,,,,,,,0.1102
+claude-opus-4-6,off,5,resume_from_log,,,replay,log replay,0.111,0.1114,,,,,,,,,,,,0.0004
+claude-opus-4-6,off,5,resume_from_log,,7,model_call,,0.1129,1.7799,1191,1191,0,0,71,0.00773,ok,1,open_vault,tool_use,"Vault 5: 219 coins. Running total: 3,004. Moving on.",1.6669
+claude-opus-4-6,off,5,resume_from_log,,7,tool_call,open_vault,1.782,2.0249,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2429
+claude-opus-4-6,off,5,resume_from_log,,8,model_call,,2.0265,3.7219,1301,1301,0,0,70,0.008255,ok,1,open_vault,tool_use,"Vault 6: 114 coins. Running total: 3,118. Moving on.",1.6954
+claude-opus-4-6,off,5,resume_from_log,,8,tool_call,open_vault,3.7242,3.9475,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2232
+claude-opus-4-6,off,5,resume_from_log,,9,model_call,,3.9503,6.0375,1404,1404,0,0,83,0.009095,ok,1,submit_total,tool_use,"Vault 7: 865 coins. Running total: 3,983. This is the last vault (next_key is null). Now I'll submit the total.",2.0873
+claude-opus-4-6,off,5,resume_from_log,,9,tool_call,submit_total,6.0404,6.0405,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-4-6,off,5,resume_from_log,,10,model_call,,6.0415,8.1099,1519,1519,0,0,19,0.00807,ok,1,,end_turn,"The total number of coins across the entire vault chain is **3,983**.",2.0684
+claude-opus-4-6,off,5,restart_from_scratch,,,other,process start-up,0.0,0.1022,,,,,,,,,,,,0.1022
+claude-opus-4-6,off,5,restart_from_scratch,,1,model_call,,0.1045,2.0558,547,547,0,0,67,0.00441,ok,1,open_vault,tool_use,I'll start by opening the first vault with key `0-5eed`.,1.9513
+claude-opus-4-6,off,5,restart_from_scratch,,1,tool_call,open_vault,2.0576,2.3254,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2678
+claude-opus-4-6,off,5,restart_from_scratch,,2,model_call,,2.3271,4.7621,654,654,0,0,65,0.004895,ok,1,open_vault,tool_use,Vault 0: 575 coins. Moving to the next vault.,2.435
+claude-opus-4-6,off,5,restart_from_scratch,,2,tool_call,open_vault,4.7638,4.9659,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2021
+claude-opus-4-6,off,5,restart_from_scratch,,3,model_call,,4.9675,6.7632,758,758,0,0,70,0.00554,ok,1,open_vault,tool_use,"Vault 1: 647 coins. Running total: 1,222. Moving on.",1.7956
+claude-opus-4-6,off,5,restart_from_scratch,,3,tool_call,open_vault,6.7647,7.0922,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.3274
+claude-opus-4-6,off,5,restart_from_scratch,,4,model_call,,7.094,8.7638,867,867,0,0,70,0.006085,ok,1,open_vault,tool_use,"Vault 2: 435 coins. Running total: 1,657. Moving on.",1.6698
+claude-opus-4-6,off,5,restart_from_scratch,,4,tool_call,open_vault,8.7656,9.0034,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2378
+claude-opus-4-6,off,5,restart_from_scratch,,5,model_call,,9.0052,10.6446,975,975,0,0,69,0.0066,ok,1,open_vault,tool_use,"Vault 3: 696 coins. Running total: 2,353. Moving on.",1.6394
+claude-opus-4-6,off,5,restart_from_scratch,,5,tool_call,open_vault,10.6468,10.8824,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2356
+claude-opus-4-6,off,5,restart_from_scratch,,6,model_call,,10.8838,12.5376,1082,1082,0,0,69,0.007135,ok,1,open_vault,tool_use,"Vault 4: 432 coins. Running total: 2,785. Moving on.",1.6538
+claude-opus-4-6,off,5,restart_from_scratch,,6,tool_call,open_vault,12.5412,12.7772,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.236
+claude-opus-4-6,off,5,restart_from_scratch,,7,model_call,,12.779,14.3611,1191,1191,0,0,71,0.00773,ok,1,open_vault,tool_use,"Vault 5: 219 coins. Running total: 3,004. Moving on.",1.5821
+claude-opus-4-6,off,5,restart_from_scratch,,7,tool_call,open_vault,14.3633,14.6005,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2372
+claude-opus-4-6,off,5,restart_from_scratch,,8,model_call,,14.6017,16.1985,1301,1301,0,0,70,0.008255,ok,1,open_vault,tool_use,"Vault 6: 114 coins. Running total: 3,118. Moving on.",1.5967
+claude-opus-4-6,off,5,restart_from_scratch,,8,tool_call,open_vault,16.2032,16.4555,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2523
+claude-opus-4-6,off,5,restart_from_scratch,,9,model_call,,16.4571,18.3067,1404,1404,0,0,83,0.009095,ok,1,submit_total,tool_use,"Vault 7: 865 coins. Running total: 3,983. This is the last vault (next_key is null). Now I'll submit the total.",1.8496
+claude-opus-4-6,off,5,restart_from_scratch,,9,tool_call,submit_total,18.309,18.309,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-4-6,off,5,restart_from_scratch,,10,model_call,,18.3107,20.1665,1519,1519,0,0,19,0.00807,ok,1,,end_turn,"The total number of coins across the entire vault chain is **3,983**.",1.8558
+claude-opus-5-5,off,1,original_stopped,resume_from_log,,other,process start-up,0.0,0.1049,,,,,,,,,,,,0.1049
+claude-opus-5-5,off,1,original_stopped,resume_from_log,1,model_call,,0.1075,1.2762,637,637,0,0,50,0.003548,ok,1,open_vault,tool_use,,1.1686
+claude-opus-5-5,off,1,original_stopped,resume_from_log,1,tool_call,open_vault,1.2787,1.5328,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2542
+claude-opus-5-5,off,1,original_stopped,resume_from_log,2,model_call,,1.5347,2.6311,715,715,0,0,50,0.00386,ok,1,open_vault,tool_use,,1.0964
+claude-opus-5-5,off,1,original_stopped,resume_from_log,2,tool_call,open_vault,2.6328,2.889,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2562
+claude-opus-5-5,off,1,original_stopped,resume_from_log,3,model_call,,2.8909,3.8462,794,794,0,0,51,0.004196,ok,1,open_vault,tool_use,,0.9552
+claude-opus-5-5,off,1,original_stopped,resume_from_log,3,tool_call,open_vault,3.8486,4.1101,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2615
+claude-opus-5-5,off,1,original_stopped,resume_from_log,4,model_call,,4.1118,5.1093,873,873,0,0,50,0.004492,ok,1,open_vault,tool_use,,0.9974
+claude-opus-5-5,off,1,original_stopped,resume_from_log,4,tool_call,open_vault,5.112,5.3628,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2508
+claude-opus-5-5,off,1,original_stopped,resume_from_log,5,model_call,,5.3643,6.3563,950,950,0,0,49,0.00478,ok,1,open_vault,tool_use,,0.992
+claude-opus-5-5,off,1,original_stopped,resume_from_log,5,tool_call,open_vault,6.3593,6.6151,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2558
+claude-opus-5-5,off,1,original_stopped,resume_from_log,6,model_call,,6.6173,7.6512,1026,1026,0,0,49,0.005084,ok,1,open_vault,tool_use,,1.0338
+claude-opus-5-5,off,1,original_stopped,resume_from_log,6,tool_call,open_vault,7.6534,7.8914,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.238
+claude-opus-5-5,off,1,resume_from_log,,,other,process start-up,0.0,0.104,,,,,,,,,,,,0.104
+claude-opus-5-5,off,1,resume_from_log,,,replay,log replay,0.1048,0.1053,,,,,,,,,,,,0.0005
+claude-opus-5-5,off,1,resume_from_log,,7,model_call,,0.1073,1.1431,1104,1104,0,0,51,0.005436,ok,1,open_vault,tool_use,,1.0358
+claude-opus-5-5,off,1,resume_from_log,,7,tool_call,open_vault,1.1457,1.3813,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2356
+claude-opus-5-5,off,1,resume_from_log,,8,model_call,,1.3829,2.3657,1183,1183,0,0,50,0.005732,ok,1,open_vault,tool_use,,0.9828
+claude-opus-5-5,off,1,resume_from_log,,8,tool_call,open_vault,2.3676,2.6724,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.3048
+claude-opus-5-5,off,1,resume_from_log,,9,model_call,,2.6743,4.0038,1255,1255,0,0,93,0.00688,ok,1,submit_total,tool_use,,1.3295
+claude-opus-5-5,off,1,resume_from_log,,9,tool_call,submit_total,4.0067,4.0067,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,off,1,resume_from_log,,10,model_call,,4.0082,4.9946,1370,1370,0,0,34,0.00616,ok,1,,end_turn,"The 8 vaults in the chain hold 3,983 coins in total, and the submission was accepted.",0.9864
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,,other,process start-up,0.0,0.1053,,,,,,,,,,,,0.1053
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,1,model_call,,0.1085,1.3447,635,635,0,0,50,0.00354,ok,1,open_vault,tool_use,,1.2362
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,1,tool_call,open_vault,1.3467,1.6304,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2837
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,2,model_call,,1.6337,2.6943,713,713,0,0,50,0.003852,ok,1,open_vault,tool_use,,1.0606
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,2,tool_call,open_vault,2.6964,2.9373,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2409
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,3,model_call,,2.9393,3.9902,792,792,0,0,51,0.004188,ok,1,open_vault,tool_use,,1.051
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,3,tool_call,open_vault,3.993,4.2601,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2671
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,4,model_call,,4.2618,5.195,871,871,0,0,50,0.004484,ok,1,open_vault,tool_use,,0.9332
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,4,tool_call,open_vault,5.1973,5.44,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2427
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,5,model_call,,5.4412,6.4268,948,948,0,0,49,0.004772,ok,1,open_vault,tool_use,,0.9856
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,5,tool_call,open_vault,6.4289,6.7344,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.3055
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,6,model_call,,6.7364,7.6628,1024,1024,0,0,49,0.005076,ok,1,open_vault,tool_use,,0.9264
+claude-opus-5-5,off,1,original_stopped,restart_from_scratch,6,tool_call,open_vault,7.6645,7.8988,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2343
+claude-opus-5-5,off,1,restart_from_scratch,,,other,process start-up,0.0,0.114,,,,,,,,,,,,0.114
+claude-opus-5-5,off,1,restart_from_scratch,,1,model_call,,0.1164,1.3844,635,635,0,0,50,0.00354,ok,1,open_vault,tool_use,,1.268
+claude-opus-5-5,off,1,restart_from_scratch,,1,tool_call,open_vault,1.3867,1.635,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2482
+claude-opus-5-5,off,1,restart_from_scratch,,2,model_call,,1.6369,2.6713,713,713,0,0,50,0.003852,ok,1,open_vault,tool_use,,1.0344
+claude-opus-5-5,off,1,restart_from_scratch,,2,tool_call,open_vault,2.6733,2.9304,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2571
+claude-opus-5-5,off,1,restart_from_scratch,,3,model_call,,2.9318,3.9278,792,792,0,0,51,0.004188,ok,1,open_vault,tool_use,,0.996
+claude-opus-5-5,off,1,restart_from_scratch,,3,tool_call,open_vault,3.9302,4.1683,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2381
+claude-opus-5-5,off,1,restart_from_scratch,,4,model_call,,4.1711,5.0736,871,871,0,0,50,0.004484,ok,1,open_vault,tool_use,,0.9025
+claude-opus-5-5,off,1,restart_from_scratch,,4,tool_call,open_vault,5.0759,5.3529,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2771
+claude-opus-5-5,off,1,restart_from_scratch,,5,model_call,,5.3552,6.3189,948,948,0,0,49,0.004772,ok,1,open_vault,tool_use,,0.9637
+claude-opus-5-5,off,1,restart_from_scratch,,5,tool_call,open_vault,6.3208,6.5656,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2448
+claude-opus-5-5,off,1,restart_from_scratch,,6,model_call,,6.5676,7.5669,1024,1024,0,0,49,0.005076,ok,1,open_vault,tool_use,,0.9993
+claude-opus-5-5,off,1,restart_from_scratch,,6,tool_call,open_vault,7.5694,7.8101,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2408
+claude-opus-5-5,off,1,restart_from_scratch,,7,model_call,,7.8116,8.833,1102,1102,0,0,51,0.005428,ok,1,open_vault,tool_use,,1.0214
+claude-opus-5-5,off,1,restart_from_scratch,,7,tool_call,open_vault,8.8353,9.0767,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2414
+claude-opus-5-5,off,1,restart_from_scratch,,8,model_call,,9.0785,10.1333,1181,1181,0,0,50,0.005724,ok,1,open_vault,tool_use,,1.0548
+claude-opus-5-5,off,1,restart_from_scratch,,8,tool_call,open_vault,10.136,10.44,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.3039
+claude-opus-5-5,off,1,restart_from_scratch,,9,model_call,,10.4418,11.6898,1253,1253,0,0,93,0.006872,ok,1,submit_total,tool_use,,1.248
+claude-opus-5-5,off,1,restart_from_scratch,,9,tool_call,submit_total,11.6921,11.6921,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,off,1,restart_from_scratch,,10,model_call,,11.6934,12.6772,1368,1368,0,0,34,0.006152,ok,1,,end_turn,"The 8 vaults in the chain hold 3,983 coins in total, and the submission was accepted.",0.9838
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,,other,process start-up,0.0,0.1041,,,,,,,,,,,,0.1041
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,1,model_call,,0.1068,1.2431,638,638,0,0,50,0.003552,ok,1,open_vault,tool_use,,1.1362
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,1,tool_call,open_vault,1.2451,1.4838,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2387
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,2,model_call,,1.4858,2.4376,716,716,0,0,50,0.003864,ok,1,open_vault,tool_use,,0.9518
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,2,tool_call,open_vault,2.4396,2.6817,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2422
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,3,model_call,,2.6838,3.624,795,795,0,0,51,0.0042,ok,1,open_vault,tool_use,,0.9401
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,3,tool_call,open_vault,3.6268,3.8729,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2461
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,4,model_call,,3.8744,4.8935,874,874,0,0,50,0.004496,ok,1,open_vault,tool_use,,1.0191
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,4,tool_call,open_vault,4.8959,5.1567,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2608
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,5,model_call,,5.1584,6.135,951,951,0,0,49,0.004784,ok,1,open_vault,tool_use,,0.9766
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,5,tool_call,open_vault,6.1371,6.3803,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2432
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,6,model_call,,6.3818,7.3698,1027,1027,0,0,49,0.005088,ok,1,open_vault,tool_use,,0.988
+claude-opus-5-5,off,2,original_stopped,restart_from_scratch,6,tool_call,open_vault,7.372,7.6275,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2556
+claude-opus-5-5,off,2,restart_from_scratch,,,other,process start-up,0.0,0.1448,,,,,,,,,,,,0.1448
+claude-opus-5-5,off,2,restart_from_scratch,,1,model_call,,0.147,1.3771,638,638,0,0,50,0.003552,ok,1,open_vault,tool_use,,1.2301
+claude-opus-5-5,off,2,restart_from_scratch,,1,tool_call,open_vault,1.3789,1.617,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.238
+claude-opus-5-5,off,2,restart_from_scratch,,2,model_call,,1.6185,2.5744,716,716,0,0,50,0.003864,ok,1,open_vault,tool_use,,0.956
+claude-opus-5-5,off,2,restart_from_scratch,,2,tool_call,open_vault,2.5769,2.8242,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2474
+claude-opus-5-5,off,2,restart_from_scratch,,3,model_call,,2.8258,3.8247,795,795,0,0,51,0.0042,ok,1,open_vault,tool_use,,0.9989
+claude-opus-5-5,off,2,restart_from_scratch,,3,tool_call,open_vault,3.8265,4.0677,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2412
+claude-opus-5-5,off,2,restart_from_scratch,,4,model_call,,4.0701,4.9368,874,874,0,0,50,0.004496,ok,1,open_vault,tool_use,,0.8667
+claude-opus-5-5,off,2,restart_from_scratch,,4,tool_call,open_vault,4.9394,5.1825,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2431
+claude-opus-5-5,off,2,restart_from_scratch,,5,model_call,,5.1839,6.1781,951,951,0,0,49,0.004784,ok,1,open_vault,tool_use,,0.9942
+claude-opus-5-5,off,2,restart_from_scratch,,5,tool_call,open_vault,6.1799,6.4317,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2518
+claude-opus-5-5,off,2,restart_from_scratch,,6,model_call,,6.4329,7.378,1027,1027,0,0,49,0.005088,ok,1,open_vault,tool_use,,0.9451
+claude-opus-5-5,off,2,restart_from_scratch,,6,tool_call,open_vault,7.38,7.6287,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2486
+claude-opus-5-5,off,2,restart_from_scratch,,7,model_call,,7.6303,8.567,1105,1105,0,0,51,0.00544,ok,1,open_vault,tool_use,,0.9367
+claude-opus-5-5,off,2,restart_from_scratch,,7,tool_call,open_vault,8.5686,8.8511,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2826
+claude-opus-5-5,off,2,restart_from_scratch,,8,model_call,,8.8529,9.8663,1184,1184,0,0,50,0.005736,ok,1,open_vault,tool_use,,1.0134
+claude-opus-5-5,off,2,restart_from_scratch,,8,tool_call,open_vault,9.8684,10.1072,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2388
+claude-opus-5-5,off,2,restart_from_scratch,,9,model_call,,10.1088,11.5209,1256,1256,0,0,93,0.006884,ok,1,submit_total,tool_use,,1.4121
+claude-opus-5-5,off,2,restart_from_scratch,,9,tool_call,submit_total,11.5234,11.5234,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,off,2,restart_from_scratch,,10,model_call,,11.5254,12.585,1371,1371,0,0,34,0.006164,ok,1,,end_turn,"The 8 vaults in the chain hold 3,983 coins in total, and the submission was accepted.",1.0597
+claude-opus-5-5,off,2,original_stopped,resume_from_log,,other,process start-up,0.0,0.1015,,,,,,,,,,,,0.1015
+claude-opus-5-5,off,2,original_stopped,resume_from_log,1,model_call,,0.104,1.284,635,635,0,0,50,0.00354,ok,1,open_vault,tool_use,,1.18
+claude-opus-5-5,off,2,original_stopped,resume_from_log,1,tool_call,open_vault,1.286,1.5283,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2423
+claude-opus-5-5,off,2,original_stopped,resume_from_log,2,model_call,,1.5301,2.4855,713,713,0,0,50,0.003852,ok,1,open_vault,tool_use,,0.9554
+claude-opus-5-5,off,2,original_stopped,resume_from_log,2,tool_call,open_vault,2.4874,2.7312,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2437
+claude-opus-5-5,off,2,original_stopped,resume_from_log,3,model_call,,2.7333,3.7265,792,792,0,0,51,0.004188,ok,1,open_vault,tool_use,,0.9932
+claude-opus-5-5,off,2,original_stopped,resume_from_log,3,tool_call,open_vault,3.7295,3.9895,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.26
+claude-opus-5-5,off,2,original_stopped,resume_from_log,4,model_call,,3.9915,4.8721,871,871,0,0,50,0.004484,ok,1,open_vault,tool_use,,0.8806
+claude-opus-5-5,off,2,original_stopped,resume_from_log,4,tool_call,open_vault,4.8742,5.2172,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.3431
+claude-opus-5-5,off,2,original_stopped,resume_from_log,5,model_call,,5.2193,6.1528,948,948,0,0,49,0.004772,ok,1,open_vault,tool_use,,0.9335
+claude-opus-5-5,off,2,original_stopped,resume_from_log,5,tool_call,open_vault,6.1556,6.4769,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.3213
+claude-opus-5-5,off,2,original_stopped,resume_from_log,6,model_call,,6.4785,7.4961,1024,1024,0,0,49,0.005076,ok,1,open_vault,tool_use,,1.0176
+claude-opus-5-5,off,2,original_stopped,resume_from_log,6,tool_call,open_vault,7.4993,7.8257,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.3264
+claude-opus-5-5,off,2,resume_from_log,,,other,process start-up,0.0,0.1128,,,,,,,,,,,,0.1128
+claude-opus-5-5,off,2,resume_from_log,,,replay,log replay,0.1135,0.1138,,,,,,,,,,,,0.0003
+claude-opus-5-5,off,2,resume_from_log,,7,model_call,,0.1151,1.1297,1102,1102,0,0,51,0.005428,ok,1,open_vault,tool_use,,1.0146
+claude-opus-5-5,off,2,resume_from_log,,7,tool_call,open_vault,1.1318,1.4042,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2725
+claude-opus-5-5,off,2,resume_from_log,,8,model_call,,1.4055,2.3046,1181,1181,0,0,50,0.005724,ok,1,open_vault,tool_use,,0.8991
+claude-opus-5-5,off,2,resume_from_log,,8,tool_call,open_vault,2.3066,2.5697,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2632
+claude-opus-5-5,off,2,resume_from_log,,9,model_call,,2.5709,3.9308,1253,1253,0,0,93,0.006872,ok,1,submit_total,tool_use,,1.36
+claude-opus-5-5,off,2,resume_from_log,,9,tool_call,submit_total,3.9328,3.9328,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,off,2,resume_from_log,,10,model_call,,3.9335,4.8673,1368,1368,0,0,30,0.006072,ok,1,,end_turn,"The total across all 8 vaults is 3,983 coins, and the submission was accepted.",0.9338
+claude-opus-5-5,off,3,original_stopped,resume_from_log,,other,process start-up,0.0,0.1105,,,,,,,,,,,,0.1105
+claude-opus-5-5,off,3,original_stopped,resume_from_log,1,model_call,,0.1131,1.2554,635,635,0,0,50,0.00354,ok,1,open_vault,tool_use,,1.1423
+claude-opus-5-5,off,3,original_stopped,resume_from_log,1,tool_call,open_vault,1.2576,1.5098,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2522
+claude-opus-5-5,off,3,original_stopped,resume_from_log,2,model_call,,1.5115,2.4355,713,713,0,0,50,0.003852,ok,1,open_vault,tool_use,,0.924
+claude-opus-5-5,off,3,original_stopped,resume_from_log,2,tool_call,open_vault,2.4385,2.7037,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2652
+claude-opus-5-5,off,3,original_stopped,resume_from_log,3,model_call,,2.705,3.7979,792,792,0,0,51,0.004188,ok,1,open_vault,tool_use,,1.093
+claude-opus-5-5,off,3,original_stopped,resume_from_log,3,tool_call,open_vault,3.8002,4.0662,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2659
+claude-opus-5-5,off,3,original_stopped,resume_from_log,4,model_call,,4.0677,5.0072,871,871,0,0,50,0.004484,ok,1,open_vault,tool_use,,0.9396
+claude-opus-5-5,off,3,original_stopped,resume_from_log,4,tool_call,open_vault,5.0091,5.2797,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2706
+claude-opus-5-5,off,3,original_stopped,resume_from_log,5,model_call,,5.2814,6.1254,948,948,0,0,49,0.004772,ok,1,open_vault,tool_use,,0.844
+claude-opus-5-5,off,3,original_stopped,resume_from_log,5,tool_call,open_vault,6.1273,6.43,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.3027
+claude-opus-5-5,off,3,original_stopped,resume_from_log,6,model_call,,6.4318,7.3014,1024,1024,0,0,49,0.005076,ok,1,open_vault,tool_use,,0.8697
+claude-opus-5-5,off,3,original_stopped,resume_from_log,6,tool_call,open_vault,7.3039,7.6228,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.3189
+claude-opus-5-5,off,3,resume_from_log,,,other,process start-up,0.0,0.1043,,,,,,,,,,,,0.1043
+claude-opus-5-5,off,3,resume_from_log,,,replay,log replay,0.105,0.1054,,,,,,,,,,,,0.0003
+claude-opus-5-5,off,3,resume_from_log,,7,model_call,,0.1064,0.9881,1102,1102,0,0,51,0.005428,ok,1,open_vault,tool_use,,0.8817
+claude-opus-5-5,off,3,resume_from_log,,7,tool_call,open_vault,0.9901,1.2321,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.242
+claude-opus-5-5,off,3,resume_from_log,,8,model_call,,1.2336,2.1526,1181,1181,0,0,50,0.005724,ok,1,open_vault,tool_use,,0.919
+claude-opus-5-5,off,3,resume_from_log,,8,tool_call,open_vault,2.1545,2.4465,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.292
+claude-opus-5-5,off,3,resume_from_log,,9,model_call,,2.448,3.6693,1253,1253,0,0,93,0.006872,ok,1,submit_total,tool_use,,1.2213
+claude-opus-5-5,off,3,resume_from_log,,9,tool_call,submit_total,3.6713,3.6713,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,off,3,resume_from_log,,10,model_call,,3.672,4.5022,1368,1368,0,0,34,0.006152,ok,1,,end_turn,"The 8 vaults in the chain hold 3,983 coins in total, and the submission was accepted.",0.8302
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,,other,process start-up,0.0,0.1105,,,,,,,,,,,,0.1105
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,1,model_call,,0.1131,1.2617,637,637,0,0,50,0.003548,ok,1,open_vault,tool_use,,1.1486
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,1,tool_call,open_vault,1.2635,1.5127,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2492
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,2,model_call,,1.5144,2.3427,715,715,0,0,50,0.00386,ok,1,open_vault,tool_use,,0.8283
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,2,tool_call,open_vault,2.345,2.6368,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2918
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,3,model_call,,2.6386,3.5487,794,794,0,0,51,0.004196,ok,1,open_vault,tool_use,,0.9101
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,3,tool_call,open_vault,3.5512,3.8132,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.262
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,4,model_call,,3.8149,4.8073,873,873,0,0,50,0.004492,ok,1,open_vault,tool_use,,0.9924
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,4,tool_call,open_vault,4.8091,5.0587,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2496
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,5,model_call,,5.0606,5.9306,950,950,0,0,49,0.00478,ok,1,open_vault,tool_use,,0.8701
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,5,tool_call,open_vault,5.9328,6.2065,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2737
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,6,model_call,,6.2082,7.1082,1026,1026,0,0,49,0.005084,ok,1,open_vault,tool_use,,0.9
+claude-opus-5-5,off,3,original_stopped,restart_from_scratch,6,tool_call,open_vault,7.1101,7.4439,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.3337
+claude-opus-5-5,off,3,restart_from_scratch,,,other,process start-up,0.0,0.1823,,,,,,,,,,,,0.1823
+claude-opus-5-5,off,3,restart_from_scratch,,1,model_call,,0.185,1.4878,637,637,0,0,50,0.003548,ok,1,open_vault,tool_use,,1.3027
+claude-opus-5-5,off,3,restart_from_scratch,,1,tool_call,open_vault,1.4904,1.7326,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2422
+claude-opus-5-5,off,3,restart_from_scratch,,2,model_call,,1.7339,2.735,715,715,0,0,50,0.00386,ok,1,open_vault,tool_use,,1.001
+claude-opus-5-5,off,3,restart_from_scratch,,2,tool_call,open_vault,2.737,3.0054,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2684
+claude-opus-5-5,off,3,restart_from_scratch,,3,model_call,,3.0099,4.034,794,794,0,0,51,0.004196,ok,1,open_vault,tool_use,,1.0241
+claude-opus-5-5,off,3,restart_from_scratch,,3,tool_call,open_vault,4.0355,4.2869,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2514
+claude-opus-5-5,off,3,restart_from_scratch,,4,model_call,,4.2893,5.3912,873,873,0,0,50,0.004492,ok,1,open_vault,tool_use,,1.1018
+claude-opus-5-5,off,3,restart_from_scratch,,4,tool_call,open_vault,5.3931,5.6468,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2537
+claude-opus-5-5,off,3,restart_from_scratch,,5,model_call,,5.6495,6.6945,950,950,0,0,49,0.00478,ok,1,open_vault,tool_use,,1.045
+claude-opus-5-5,off,3,restart_from_scratch,,5,tool_call,open_vault,6.6962,7.0135,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.3173
+claude-opus-5-5,off,3,restart_from_scratch,,6,model_call,,7.0147,8.0519,1026,1026,0,0,49,0.005084,ok,1,open_vault,tool_use,,1.0372
+claude-opus-5-5,off,3,restart_from_scratch,,6,tool_call,open_vault,8.0554,8.4248,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.3694
+claude-opus-5-5,off,3,restart_from_scratch,,7,model_call,,8.4264,9.3819,1104,1104,0,0,51,0.005436,ok,1,open_vault,tool_use,,0.9555
+claude-opus-5-5,off,3,restart_from_scratch,,7,tool_call,open_vault,9.3842,9.7281,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.3439
+claude-opus-5-5,off,3,restart_from_scratch,,8,model_call,,9.7294,10.7356,1183,1183,0,0,50,0.005732,ok,1,open_vault,tool_use,,1.0062
+claude-opus-5-5,off,3,restart_from_scratch,,8,tool_call,open_vault,10.7374,10.9815,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.244
+claude-opus-5-5,off,3,restart_from_scratch,,9,model_call,,10.983,12.252,1255,1255,0,0,93,0.00688,ok,1,submit_total,tool_use,,1.269
+claude-opus-5-5,off,3,restart_from_scratch,,9,tool_call,submit_total,12.2546,12.2546,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,off,3,restart_from_scratch,,10,model_call,,12.2558,13.3863,1370,1370,0,0,30,0.00608,ok,1,,end_turn,"The total across all 8 vaults is 3,983 coins, and the submission was accepted.",1.1305
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,,other,process start-up,0.0,0.1403,,,,,,,,,,,,0.1403
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,1,model_call,,0.1424,1.9491,638,638,0,0,50,0.003552,ok,1,open_vault,tool_use,,1.8067
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,1,tool_call,open_vault,1.9511,2.204,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2529
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,2,model_call,,2.2055,3.645,716,716,0,0,50,0.003864,ok,1,open_vault,tool_use,,1.4395
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,2,tool_call,open_vault,3.6471,4.0026,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.3555
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,3,model_call,,4.004,5.9081,795,795,0,0,51,0.0042,ok,1,open_vault,tool_use,,1.9041
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,3,tool_call,open_vault,5.9104,6.2814,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.3711
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,4,model_call,,6.2826,8.6501,874,874,0,0,50,0.004496,ok,1,open_vault,tool_use,,2.3675
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,4,tool_call,open_vault,8.6526,8.9436,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.291
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,5,model_call,,8.9451,11.1383,951,951,0,0,49,0.004784,ok,1,open_vault,tool_use,,2.1932
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,5,tool_call,open_vault,11.1407,11.4162,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2755
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,6,model_call,,11.418,13.3595,1027,1027,0,0,49,0.005088,ok,1,open_vault,tool_use,,1.9414
+claude-opus-5-5,off,4,original_stopped,restart_from_scratch,6,tool_call,open_vault,13.3619,13.7115,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.3496
+claude-opus-5-5,off,4,restart_from_scratch,,,other,process start-up,0.0,0.1251,,,,,,,,,,,,0.1251
+claude-opus-5-5,off,4,restart_from_scratch,,1,model_call,,0.1301,5.3157,638,638,0,0,50,0.003552,ok,1,open_vault,tool_use,,5.1856
+claude-opus-5-5,off,4,restart_from_scratch,,1,tool_call,open_vault,5.3182,5.5852,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2669
+claude-opus-5-5,off,4,restart_from_scratch,,2,model_call,,5.5863,7.2016,716,716,0,0,50,0.003864,ok,1,open_vault,tool_use,,1.6154
+claude-opus-5-5,off,4,restart_from_scratch,,2,tool_call,open_vault,7.2034,7.5405,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.3371
+claude-opus-5-5,off,4,restart_from_scratch,,3,model_call,,7.5416,11.8715,795,795,0,0,51,0.0042,ok,1,open_vault,tool_use,,4.3298
+claude-opus-5-5,off,4,restart_from_scratch,,3,tool_call,open_vault,11.8734,12.1414,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.268
+claude-opus-5-5,off,4,restart_from_scratch,,4,model_call,,12.1428,14.5507,874,874,0,0,50,0.004496,ok,1,open_vault,tool_use,,2.4079
+claude-opus-5-5,off,4,restart_from_scratch,,4,tool_call,open_vault,14.5524,14.8787,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.3262
+claude-opus-5-5,off,4,restart_from_scratch,,5,model_call,,14.8796,19.395,951,951,0,0,49,0.004784,ok,1,open_vault,tool_use,,4.5153
+claude-opus-5-5,off,4,restart_from_scratch,,5,tool_call,open_vault,19.3972,19.6502,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.253
+claude-opus-5-5,off,4,restart_from_scratch,,6,model_call,,19.6514,21.5493,1027,1027,0,0,49,0.005088,ok,1,open_vault,tool_use,,1.8979
+claude-opus-5-5,off,4,restart_from_scratch,,6,tool_call,open_vault,21.5514,21.8256,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2742
+claude-opus-5-5,off,4,restart_from_scratch,,7,model_call,,21.8266,23.3367,1105,1105,0,0,51,0.00544,ok,1,open_vault,tool_use,,1.5101
+claude-opus-5-5,off,4,restart_from_scratch,,7,tool_call,open_vault,23.3385,23.579,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2405
+claude-opus-5-5,off,4,restart_from_scratch,,8,model_call,,23.5801,25.0062,1184,1184,0,0,50,0.005736,ok,1,open_vault,tool_use,,1.4261
+claude-opus-5-5,off,4,restart_from_scratch,,8,tool_call,open_vault,25.0079,25.4045,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.3966
+claude-opus-5-5,off,4,restart_from_scratch,,9,model_call,,25.4059,27.6151,1256,1256,0,0,93,0.006884,ok,1,submit_total,tool_use,,2.2092
+claude-opus-5-5,off,4,restart_from_scratch,,9,tool_call,submit_total,27.6178,27.6178,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,off,4,restart_from_scratch,,10,model_call,,27.6187,29.2213,1371,1371,0,0,36,0.006204,ok,1,,end_turn,"I opened all 8 vaults in the chain, and the submitted total of 3,983 coins was accepted.",1.6026
+claude-opus-5-5,off,4,original_stopped,resume_from_log,,other,process start-up,0.0,0.1049,,,,,,,,,,,,0.1049
+claude-opus-5-5,off,4,original_stopped,resume_from_log,1,model_call,,0.1082,1.9414,635,635,0,0,50,0.00354,ok,1,open_vault,tool_use,,1.8331
+claude-opus-5-5,off,4,original_stopped,resume_from_log,1,tool_call,open_vault,1.9434,2.2848,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.3414
+claude-opus-5-5,off,4,original_stopped,resume_from_log,2,model_call,,2.2869,3.8371,713,713,0,0,50,0.003852,ok,1,open_vault,tool_use,,1.5502
+claude-opus-5-5,off,4,original_stopped,resume_from_log,2,tool_call,open_vault,3.8395,4.137,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2975
+claude-opus-5-5,off,4,original_stopped,resume_from_log,3,model_call,,4.1386,5.6861,792,792,0,0,51,0.004188,ok,1,open_vault,tool_use,,1.5475
+claude-opus-5-5,off,4,original_stopped,resume_from_log,3,tool_call,open_vault,5.6884,6.0232,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.3348
+claude-opus-5-5,off,4,original_stopped,resume_from_log,4,model_call,,6.0249,8.2059,871,871,0,0,50,0.004484,ok,1,open_vault,tool_use,,2.181
+claude-opus-5-5,off,4,original_stopped,resume_from_log,4,tool_call,open_vault,8.208,8.4667,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2587
+claude-opus-5-5,off,4,original_stopped,resume_from_log,5,model_call,,8.4685,10.7277,948,948,0,0,49,0.004772,ok,1,open_vault,tool_use,,2.2592
+claude-opus-5-5,off,4,original_stopped,resume_from_log,5,tool_call,open_vault,10.7298,11.0446,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.3148
+claude-opus-5-5,off,4,original_stopped,resume_from_log,6,model_call,,11.0464,15.2269,1024,1024,0,0,49,0.005076,ok,1,open_vault,tool_use,,4.1805
+claude-opus-5-5,off,4,original_stopped,resume_from_log,6,tool_call,open_vault,15.2302,15.4807,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2505
+claude-opus-5-5,off,4,resume_from_log,,,other,process start-up,0.0,0.1401,,,,,,,,,,,,0.1401
+claude-opus-5-5,off,4,resume_from_log,,,replay,log replay,0.141,0.1415,,,,,,,,,,,,0.0005
+claude-opus-5-5,off,4,resume_from_log,,7,model_call,,0.1431,5.102,1102,1102,0,0,51,0.005428,ok,1,open_vault,tool_use,,4.9589
+claude-opus-5-5,off,4,resume_from_log,,7,tool_call,open_vault,5.1044,5.3658,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2614
+claude-opus-5-5,off,4,resume_from_log,,8,model_call,,5.3679,6.8773,1181,1181,0,0,50,0.005724,ok,1,open_vault,tool_use,,1.5094
+claude-opus-5-5,off,4,resume_from_log,,8,tool_call,open_vault,6.88,7.1947,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.3147
+claude-opus-5-5,off,4,resume_from_log,,9,model_call,,7.1962,9.0295,1253,1253,0,0,93,0.006872,ok,1,submit_total,tool_use,,1.8333
+claude-opus-5-5,off,4,resume_from_log,,9,tool_call,submit_total,9.0321,9.0321,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,off,4,resume_from_log,,10,model_call,,9.0332,10.5826,1368,1368,0,0,30,0.006072,ok,1,,end_turn,"The total across all 8 vaults is 3,983 coins, and the submission was accepted.",1.5494
+claude-opus-5-5,off,5,original_stopped,resume_from_log,,other,process start-up,0.0,0.1048,,,,,,,,,,,,0.1048
+claude-opus-5-5,off,5,original_stopped,resume_from_log,1,model_call,,0.1074,2.0502,636,636,0,0,50,0.003544,ok,1,open_vault,tool_use,,1.9429
+claude-opus-5-5,off,5,original_stopped,resume_from_log,1,tool_call,open_vault,2.0523,2.2919,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2396
+claude-opus-5-5,off,5,original_stopped,resume_from_log,2,model_call,,2.2949,3.9773,714,714,0,0,50,0.003856,ok,1,open_vault,tool_use,,1.6824
+claude-opus-5-5,off,5,original_stopped,resume_from_log,2,tool_call,open_vault,3.9794,4.2768,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2974
+claude-opus-5-5,off,5,original_stopped,resume_from_log,3,model_call,,4.2783,5.7135,793,793,0,0,51,0.004192,ok,1,open_vault,tool_use,,1.4351
+claude-opus-5-5,off,5,original_stopped,resume_from_log,3,tool_call,open_vault,5.7155,5.9626,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.247
+claude-opus-5-5,off,5,original_stopped,resume_from_log,4,model_call,,5.9645,7.3879,872,872,0,0,50,0.004488,ok,1,open_vault,tool_use,,1.4233
+claude-opus-5-5,off,5,original_stopped,resume_from_log,4,tool_call,open_vault,7.39,7.6779,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2879
+claude-opus-5-5,off,5,original_stopped,resume_from_log,5,model_call,,7.6901,9.4761,949,949,0,0,49,0.004776,ok,1,open_vault,tool_use,,1.786
+claude-opus-5-5,off,5,original_stopped,resume_from_log,5,tool_call,open_vault,9.4792,9.8165,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.3373
+claude-opus-5-5,off,5,original_stopped,resume_from_log,6,model_call,,9.8184,11.4385,1025,1025,0,0,49,0.00508,ok,1,open_vault,tool_use,,1.6201
+claude-opus-5-5,off,5,original_stopped,resume_from_log,6,tool_call,open_vault,11.4405,11.6756,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2351
+claude-opus-5-5,off,5,resume_from_log,,,other,process start-up,0.0,0.1329,,,,,,,,,,,,0.1329
+claude-opus-5-5,off,5,resume_from_log,,,replay,log replay,0.1335,0.1339,,,,,,,,,,,,0.0004
+claude-opus-5-5,off,5,resume_from_log,,7,model_call,,0.1352,2.1248,1103,1103,0,0,51,0.005432,ok,1,open_vault,tool_use,,1.9896
+claude-opus-5-5,off,5,resume_from_log,,7,tool_call,open_vault,2.1268,2.3736,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2468
+claude-opus-5-5,off,5,resume_from_log,,8,model_call,,2.375,3.7936,1182,1182,0,0,50,0.005728,ok,1,open_vault,tool_use,,1.4187
+claude-opus-5-5,off,5,resume_from_log,,8,tool_call,open_vault,3.7954,4.0722,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2768
+claude-opus-5-5,off,5,resume_from_log,,9,model_call,,4.0737,5.9178,1254,1254,0,0,93,0.006876,ok,1,submit_total,tool_use,,1.8442
+claude-opus-5-5,off,5,resume_from_log,,9,tool_call,submit_total,5.9201,5.9201,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,off,5,resume_from_log,,10,model_call,,5.9209,7.384,1369,1369,0,0,33,0.006136,ok,1,,end_turn,"The chain of 8 vaults holds 3,983 coins in total, and the submission was accepted.",1.4631
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,,other,process start-up,0.0,0.1053,,,,,,,,,,,,0.1053
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,1,model_call,,0.1079,1.3382,636,636,0,0,50,0.003544,ok,1,open_vault,tool_use,,1.2303
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,1,tool_call,open_vault,1.3409,1.6306,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2897
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,2,model_call,,1.6321,2.5164,714,714,0,0,50,0.003856,ok,1,open_vault,tool_use,,0.8843
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,2,tool_call,open_vault,2.5182,2.7534,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2352
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,3,model_call,,2.7554,3.7753,793,793,0,0,51,0.004192,ok,1,open_vault,tool_use,,1.0198
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,3,tool_call,open_vault,3.7773,4.0254,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2481
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,4,model_call,,4.0273,5.3429,872,872,0,0,50,0.004488,ok,1,open_vault,tool_use,,1.3157
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,4,tool_call,open_vault,5.3454,5.6152,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2698
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,5,model_call,,5.6169,6.5255,949,949,0,0,49,0.004776,ok,1,open_vault,tool_use,,0.9086
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,5,tool_call,open_vault,6.5282,6.8443,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.3161
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,6,model_call,,6.8461,7.7343,1025,1025,0,0,49,0.00508,ok,1,open_vault,tool_use,,0.8881
+claude-opus-5-5,off,5,original_stopped,restart_from_scratch,6,tool_call,open_vault,7.7365,7.9797,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2432
+claude-opus-5-5,off,5,restart_from_scratch,,,other,process start-up,0.0,0.1057,,,,,,,,,,,,0.1057
+claude-opus-5-5,off,5,restart_from_scratch,,1,model_call,,0.1088,1.2895,636,636,0,0,50,0.003544,ok,1,open_vault,tool_use,,1.1807
+claude-opus-5-5,off,5,restart_from_scratch,,1,tool_call,open_vault,1.2914,1.5508,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2594
+claude-opus-5-5,off,5,restart_from_scratch,,2,model_call,,1.5526,2.5013,714,714,0,0,50,0.003856,ok,1,open_vault,tool_use,,0.9487
+claude-opus-5-5,off,5,restart_from_scratch,,2,tool_call,open_vault,2.5038,2.7909,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2871
+claude-opus-5-5,off,5,restart_from_scratch,,3,model_call,,2.7926,3.7241,793,793,0,0,51,0.004192,ok,1,open_vault,tool_use,,0.9315
+claude-opus-5-5,off,5,restart_from_scratch,,3,tool_call,open_vault,3.7261,3.9726,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2465
+claude-opus-5-5,off,5,restart_from_scratch,,4,model_call,,3.9755,4.9851,872,872,0,0,50,0.004488,ok,1,open_vault,tool_use,,1.0096
+claude-opus-5-5,off,5,restart_from_scratch,,4,tool_call,open_vault,4.9873,5.2405,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2532
+claude-opus-5-5,off,5,restart_from_scratch,,5,model_call,,5.2422,6.3025,949,949,0,0,49,0.004776,ok,1,open_vault,tool_use,,1.0603
+claude-opus-5-5,off,5,restart_from_scratch,,5,tool_call,open_vault,6.3047,6.576,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2714
+claude-opus-5-5,off,5,restart_from_scratch,,6,model_call,,6.5775,7.6444,1025,1025,0,0,49,0.00508,ok,1,open_vault,tool_use,,1.0668
+claude-opus-5-5,off,5,restart_from_scratch,,6,tool_call,open_vault,7.6467,7.9292,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2825
+claude-opus-5-5,off,5,restart_from_scratch,,7,model_call,,7.931,8.9254,1103,1103,0,0,51,0.005432,ok,1,open_vault,tool_use,,0.9944
+claude-opus-5-5,off,5,restart_from_scratch,,7,tool_call,open_vault,8.9277,9.2647,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.337
+claude-opus-5-5,off,5,restart_from_scratch,,8,model_call,,9.2667,10.2165,1182,1182,0,0,50,0.005728,ok,1,open_vault,tool_use,,0.9499
+claude-opus-5-5,off,5,restart_from_scratch,,8,tool_call,open_vault,10.2188,10.4854,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2666
+claude-opus-5-5,off,5,restart_from_scratch,,9,model_call,,10.4868,11.7407,1254,1254,0,0,93,0.006876,ok,1,submit_total,tool_use,,1.2538
+claude-opus-5-5,off,5,restart_from_scratch,,9,tool_call,submit_total,11.7428,11.7428,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,off,5,restart_from_scratch,,10,model_call,,11.7437,12.6844,1369,1369,0,0,33,0.006136,ok,1,,end_turn,"The eight vaults in the chain hold 3,983 coins in total, and the submission was accepted.",0.9407
+claude-opus-5-5,on,1,original_stopped,resume_from_log,,other,process start-up,0.0,0.1118,,,,,,,,,,,,0.1118
+claude-opus-5-5,on,1,original_stopped,resume_from_log,1,model_call,,0.1149,1.4685,635,4,631,0,50,0.004171,ok,1,open_vault,tool_use,,1.3537
+claude-opus-5-5,on,1,original_stopped,resume_from_log,1,tool_call,open_vault,1.4708,1.749,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2782
+claude-opus-5-5,on,1,original_stopped,resume_from_log,2,model_call,,1.7509,2.8397,713,2,80,631,50,0.001534,ok,1,open_vault,tool_use,,1.0887
+claude-opus-5-5,on,1,original_stopped,resume_from_log,2,tool_call,open_vault,2.842,3.162,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.3201
+claude-opus-5-5,on,1,original_stopped,resume_from_log,3,model_call,,3.1636,4.3549,792,2,79,711,51,0.001565,ok,1,open_vault,tool_use,,1.1912
+claude-opus-5-5,on,1,original_stopped,resume_from_log,3,tool_call,open_vault,4.357,4.5994,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2425
+claude-opus-5-5,on,1,original_stopped,resume_from_log,4,model_call,,4.6013,5.5989,871,2,79,790,50,0.001561,ok,1,open_vault,tool_use,,0.9975
+claude-opus-5-5,on,1,original_stopped,resume_from_log,4,tool_call,open_vault,5.6018,5.841,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2392
+claude-opus-5-5,on,1,original_stopped,resume_from_log,5,model_call,,5.8428,6.9524,948,2,77,869,49,0.001547,ok,1,open_vault,tool_use,,1.1096
+claude-opus-5-5,on,1,original_stopped,resume_from_log,5,tool_call,open_vault,6.9548,7.3355,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.3806
+claude-opus-5-5,on,1,original_stopped,resume_from_log,6,model_call,,7.3429,8.4184,1024,2,76,946,49,0.001557,ok,1,open_vault,tool_use,,1.0755
+claude-opus-5-5,on,1,original_stopped,resume_from_log,6,tool_call,open_vault,8.421,8.6698,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2487
+claude-opus-5-5,on,1,resume_from_log,,,other,process start-up,0.0,0.1054,,,,,,,,,,,,0.1054
+claude-opus-5-5,on,1,resume_from_log,,,replay,log replay,0.1061,0.1065,,,,,,,,,,,,0.0004
+claude-opus-5-5,on,1,resume_from_log,,7,model_call,,0.108,1.2034,1102,2,78,1022,51,0.001622,ok,1,open_vault,tool_use,,1.0954
+claude-opus-5-5,on,1,resume_from_log,,7,tool_call,open_vault,1.2055,1.5017,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2962
+claude-opus-5-5,on,1,resume_from_log,,8,model_call,,1.5032,2.5668,1181,2,79,1100,50,0.001623,ok,1,open_vault,tool_use,,1.0636
+claude-opus-5-5,on,1,resume_from_log,,8,tool_call,open_vault,2.5693,2.8253,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.256
+claude-opus-5-5,on,1,resume_from_log,,9,model_call,,2.8266,4.2038,1253,2,72,1179,93,0.002464,ok,1,submit_total,tool_use,,1.3772
+claude-opus-5-5,on,1,resume_from_log,,9,tool_call,submit_total,4.2055,4.2055,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,on,1,resume_from_log,,10,model_call,,4.2061,5.2551,1368,2,115,1251,36,0.001553,ok,1,,end_turn,"The chain had 8 vaults holding a total of 3,983 coins, and the submitted total was accepted.",1.0489
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,,other,process start-up,0.0,0.1073,,,,,,,,,,,,0.1073
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,1,model_call,,0.1101,1.3527,638,4,634,0,50,0.004186,ok,1,open_vault,tool_use,,1.2425
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,1,tool_call,open_vault,1.3545,1.6104,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2559
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,2,model_call,,1.6122,2.594,716,2,80,634,50,0.001535,ok,1,open_vault,tool_use,,0.9819
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,2,tool_call,open_vault,2.5965,2.864,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2675
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,3,model_call,,2.8657,3.8479,795,2,79,714,51,0.001566,ok,1,open_vault,tool_use,,0.9822
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,3,tool_call,open_vault,3.8499,4.1373,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2874
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,4,model_call,,4.139,5.0767,874,2,79,793,50,0.001562,ok,1,open_vault,tool_use,,0.9376
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,4,tool_call,open_vault,5.0785,5.3157,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2372
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,5,model_call,,5.3176,6.4154,951,2,77,872,49,0.001547,ok,1,open_vault,tool_use,,1.0978
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,5,tool_call,open_vault,6.4178,6.7192,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.3014
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,6,model_call,,6.7206,7.7535,1027,2,76,949,49,0.001558,ok,1,open_vault,tool_use,,1.0329
+claude-opus-5-5,on,1,original_stopped,restart_from_scratch,6,tool_call,open_vault,7.7557,7.9956,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.24
+claude-opus-5-5,on,1,restart_from_scratch,,,other,process start-up,0.0,0.1087,,,,,,,,,,,,0.1087
+claude-opus-5-5,on,1,restart_from_scratch,,1,model_call,,0.1108,1.4702,638,4,0,634,50,0.001143,ok,1,open_vault,tool_use,,1.3594
+claude-opus-5-5,on,1,restart_from_scratch,,1,tool_call,open_vault,1.4722,1.8067,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.3345
+claude-opus-5-5,on,1,restart_from_scratch,,2,model_call,,1.8076,2.8533,716,2,0,714,50,0.001151,ok,1,open_vault,tool_use,,1.0457
+claude-opus-5-5,on,1,restart_from_scratch,,2,tool_call,open_vault,2.8552,3.1808,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.3256
+claude-opus-5-5,on,1,restart_from_scratch,,3,model_call,,3.182,4.262,795,2,0,793,51,0.001187,ok,1,open_vault,tool_use,,1.0799
+claude-opus-5-5,on,1,restart_from_scratch,,3,tool_call,open_vault,4.2639,4.5099,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.246
+claude-opus-5-5,on,1,restart_from_scratch,,4,model_call,,4.5109,5.5913,874,2,0,872,50,0.001182,ok,1,open_vault,tool_use,,1.0804
+claude-opus-5-5,on,1,restart_from_scratch,,4,tool_call,open_vault,5.5938,5.8981,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.3043
+claude-opus-5-5,on,1,restart_from_scratch,,5,model_call,,5.899,6.8805,951,2,0,949,49,0.001178,ok,1,open_vault,tool_use,,0.9815
+claude-opus-5-5,on,1,restart_from_scratch,,5,tool_call,open_vault,6.8825,7.1572,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2747
+claude-opus-5-5,on,1,restart_from_scratch,,6,model_call,,7.1585,8.1935,1027,2,0,1025,49,0.001193,ok,1,open_vault,tool_use,,1.035
+claude-opus-5-5,on,1,restart_from_scratch,,6,tool_call,open_vault,8.1953,8.4305,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2352
+claude-opus-5-5,on,1,restart_from_scratch,,7,model_call,,8.4321,9.4544,1105,2,78,1025,51,0.001623,ok,1,open_vault,tool_use,,1.0223
+claude-opus-5-5,on,1,restart_from_scratch,,7,tool_call,open_vault,9.4563,9.7374,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2812
+claude-opus-5-5,on,1,restart_from_scratch,,8,model_call,,9.7388,10.7492,1184,2,79,1103,50,0.001624,ok,1,open_vault,tool_use,,1.0103
+claude-opus-5-5,on,1,restart_from_scratch,,8,tool_call,open_vault,10.7509,11.0571,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.3062
+claude-opus-5-5,on,1,restart_from_scratch,,9,model_call,,11.0587,12.2507,1256,2,72,1182,93,0.002464,ok,1,submit_total,tool_use,,1.192
+claude-opus-5-5,on,1,restart_from_scratch,,9,tool_call,submit_total,12.2531,12.2531,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,on,1,restart_from_scratch,,10,model_call,,12.254,13.1087,1371,2,115,1254,33,0.001494,ok,1,,end_turn,"The 8 vaults in the chain hold 3,983 coins in total, and that total was accepted.",0.8547
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,,other,process start-up,0.0,0.1458,,,,,,,,,,,,0.1458
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,1,model_call,,0.1482,1.3732,636,4,632,0,50,0.004176,ok,1,open_vault,tool_use,,1.225
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,1,tool_call,open_vault,1.3748,1.6337,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2589
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,2,model_call,,1.6349,2.7059,714,2,80,632,50,0.001534,ok,1,open_vault,tool_use,,1.071
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,2,tool_call,open_vault,2.7074,2.9478,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2404
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,3,model_call,,2.949,3.8984,793,2,79,712,51,0.001565,ok,1,open_vault,tool_use,,0.9494
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,3,tool_call,open_vault,3.9006,4.148,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2474
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,4,model_call,,4.15,5.1109,872,2,79,791,50,0.001561,ok,1,open_vault,tool_use,,0.9609
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,4,tool_call,open_vault,5.1126,5.4021,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2895
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,5,model_call,,5.4038,6.2745,949,2,77,870,49,0.001547,ok,1,open_vault,tool_use,,0.8707
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,5,tool_call,open_vault,6.277,6.5385,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2614
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,6,model_call,,6.5402,7.4657,1025,2,76,947,49,0.001557,ok,1,open_vault,tool_use,,0.9255
+claude-opus-5-5,on,2,original_stopped,restart_from_scratch,6,tool_call,open_vault,7.4684,7.9214,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.4531
+claude-opus-5-5,on,2,restart_from_scratch,,,other,process start-up,0.0,0.1055,,,,,,,,,,,,0.1055
+claude-opus-5-5,on,2,restart_from_scratch,,1,model_call,,0.1081,1.3682,636,4,0,632,50,0.001142,ok,1,open_vault,tool_use,,1.2601
+claude-opus-5-5,on,2,restart_from_scratch,,1,tool_call,open_vault,1.3707,1.6446,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2739
+claude-opus-5-5,on,2,restart_from_scratch,,2,model_call,,1.6468,2.553,714,2,0,712,50,0.00115,ok,1,open_vault,tool_use,,0.9062
+claude-opus-5-5,on,2,restart_from_scratch,,2,tool_call,open_vault,2.5549,2.8672,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.3123
+claude-opus-5-5,on,2,restart_from_scratch,,3,model_call,,2.8692,3.9653,793,2,0,791,51,0.001186,ok,1,open_vault,tool_use,,1.0961
+claude-opus-5-5,on,2,restart_from_scratch,,3,tool_call,open_vault,3.9675,4.2102,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2427
+claude-opus-5-5,on,2,restart_from_scratch,,4,model_call,,4.2113,5.1832,872,2,0,870,50,0.001182,ok,1,open_vault,tool_use,,0.9719
+claude-opus-5-5,on,2,restart_from_scratch,,4,tool_call,open_vault,5.185,5.4588,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2739
+claude-opus-5-5,on,2,restart_from_scratch,,5,model_call,,5.4599,6.3522,949,2,0,947,49,0.001177,ok,1,open_vault,tool_use,,0.8923
+claude-opus-5-5,on,2,restart_from_scratch,,5,tool_call,open_vault,6.3538,6.5921,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2383
+claude-opus-5-5,on,2,restart_from_scratch,,6,model_call,,6.5938,7.866,1025,2,0,1023,49,0.001193,ok,1,open_vault,tool_use,,1.2721
+claude-opus-5-5,on,2,restart_from_scratch,,6,tool_call,open_vault,7.8679,8.1821,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.3142
+claude-opus-5-5,on,2,restart_from_scratch,,7,model_call,,8.1837,9.2906,1103,2,78,1023,51,0.001623,ok,1,open_vault,tool_use,,1.1068
+claude-opus-5-5,on,2,restart_from_scratch,,7,tool_call,open_vault,9.2923,9.5316,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2393
+claude-opus-5-5,on,2,restart_from_scratch,,8,model_call,,9.5331,10.4783,1182,2,79,1101,50,0.001623,ok,1,open_vault,tool_use,,0.9452
+claude-opus-5-5,on,2,restart_from_scratch,,8,tool_call,open_vault,10.4802,10.7381,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2579
+claude-opus-5-5,on,2,restart_from_scratch,,9,model_call,,10.7394,12.0934,1254,2,72,1180,93,0.002464,ok,1,submit_total,tool_use,,1.3541
+claude-opus-5-5,on,2,restart_from_scratch,,9,tool_call,submit_total,12.0952,12.0952,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,on,2,restart_from_scratch,,10,model_call,,12.0961,13.0278,1369,2,115,1252,35,0.001533,ok,1,,end_turn,"The 8 vaults in the chain hold a total of 3,983 coins, and the submission was accepted.",0.9318
+claude-opus-5-5,on,2,original_stopped,resume_from_log,,other,process start-up,0.0,0.097,,,,,,,,,,,,0.097
+claude-opus-5-5,on,2,original_stopped,resume_from_log,1,model_call,,0.1002,1.2384,635,4,631,0,50,0.004171,ok,1,open_vault,tool_use,,1.1382
+claude-opus-5-5,on,2,original_stopped,resume_from_log,1,tool_call,open_vault,1.2404,1.5319,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2915
+claude-opus-5-5,on,2,original_stopped,resume_from_log,2,model_call,,1.5335,2.373,713,2,80,631,50,0.001534,ok,1,open_vault,tool_use,,0.8395
+claude-opus-5-5,on,2,original_stopped,resume_from_log,2,tool_call,open_vault,2.3774,2.7084,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.331
+claude-opus-5-5,on,2,original_stopped,resume_from_log,3,model_call,,2.7099,3.6047,792,2,79,711,51,0.001565,ok,1,open_vault,tool_use,,0.8948
+claude-opus-5-5,on,2,original_stopped,resume_from_log,3,tool_call,open_vault,3.6069,3.8891,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2822
+claude-opus-5-5,on,2,original_stopped,resume_from_log,4,model_call,,3.891,4.6807,871,2,79,790,50,0.001561,ok,1,open_vault,tool_use,,0.7897
+claude-opus-5-5,on,2,original_stopped,resume_from_log,4,tool_call,open_vault,4.6826,5.009,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.3263
+claude-opus-5-5,on,2,original_stopped,resume_from_log,5,model_call,,5.0107,5.9282,948,2,77,869,49,0.001547,ok,1,open_vault,tool_use,,0.9175
+claude-opus-5-5,on,2,original_stopped,resume_from_log,5,tool_call,open_vault,5.9303,6.1796,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2494
+claude-opus-5-5,on,2,original_stopped,resume_from_log,6,model_call,,6.1817,7.1644,1024,2,76,946,49,0.001557,ok,1,open_vault,tool_use,,0.9827
+claude-opus-5-5,on,2,original_stopped,resume_from_log,6,tool_call,open_vault,7.1666,7.4162,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2495
+claude-opus-5-5,on,2,resume_from_log,,,other,process start-up,0.0,0.1056,,,,,,,,,,,,0.1056
+claude-opus-5-5,on,2,resume_from_log,,,replay,log replay,0.1062,0.1066,,,,,,,,,,,,0.0003
+claude-opus-5-5,on,2,resume_from_log,,7,model_call,,0.1081,1.0079,1102,2,78,1022,51,0.001622,ok,1,open_vault,tool_use,,0.8999
+claude-opus-5-5,on,2,resume_from_log,,7,tool_call,open_vault,1.0098,1.3399,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.3302
+claude-opus-5-5,on,2,resume_from_log,,8,model_call,,1.3425,2.2832,1181,2,79,1100,50,0.001623,ok,1,open_vault,tool_use,,0.9406
+claude-opus-5-5,on,2,resume_from_log,,8,tool_call,open_vault,2.2866,2.5424,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2558
+claude-opus-5-5,on,2,resume_from_log,,9,model_call,,2.5443,3.8271,1253,2,72,1179,93,0.002464,ok,1,submit_total,tool_use,,1.2828
+claude-opus-5-5,on,2,resume_from_log,,9,tool_call,submit_total,3.8295,3.8295,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,on,2,resume_from_log,,10,model_call,,3.8311,4.7877,1368,2,115,1251,36,0.001553,ok,1,,end_turn,"The 8 vaults in the chain hold 3,983 coins in total, and the submitted total was accepted.",0.9565
+claude-opus-5-5,on,3,original_stopped,resume_from_log,,other,process start-up,0.0,0.1096,,,,,,,,,,,,0.1096
+claude-opus-5-5,on,3,original_stopped,resume_from_log,1,model_call,,0.1125,1.376,636,4,632,0,50,0.004176,ok,1,open_vault,tool_use,,1.2635
+claude-opus-5-5,on,3,original_stopped,resume_from_log,1,tool_call,open_vault,1.3776,1.633,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2553
+claude-opus-5-5,on,3,original_stopped,resume_from_log,2,model_call,,1.6346,2.6283,714,2,80,632,50,0.001534,ok,1,open_vault,tool_use,,0.9937
+claude-opus-5-5,on,3,original_stopped,resume_from_log,2,tool_call,open_vault,2.6305,2.8741,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2435
+claude-opus-5-5,on,3,original_stopped,resume_from_log,3,model_call,,2.8756,3.8465,793,2,79,712,51,0.001565,ok,1,open_vault,tool_use,,0.9709
+claude-opus-5-5,on,3,original_stopped,resume_from_log,3,tool_call,open_vault,3.8519,4.2135,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.3616
+claude-opus-5-5,on,3,original_stopped,resume_from_log,4,model_call,,4.2154,5.2454,872,2,79,791,50,0.001561,ok,1,open_vault,tool_use,,1.0301
+claude-opus-5-5,on,3,original_stopped,resume_from_log,4,tool_call,open_vault,5.2475,5.5405,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.293
+claude-opus-5-5,on,3,original_stopped,resume_from_log,5,model_call,,5.5421,6.5718,949,2,77,870,49,0.001547,ok,1,open_vault,tool_use,,1.0297
+claude-opus-5-5,on,3,original_stopped,resume_from_log,5,tool_call,open_vault,6.5741,6.832,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2579
+claude-opus-5-5,on,3,original_stopped,resume_from_log,6,model_call,,6.8338,7.9012,1025,2,76,947,49,0.001557,ok,1,open_vault,tool_use,,1.0674
+claude-opus-5-5,on,3,original_stopped,resume_from_log,6,tool_call,open_vault,7.9032,8.1462,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2429
+claude-opus-5-5,on,3,resume_from_log,,,other,process start-up,0.0,0.109,,,,,,,,,,,,0.109
+claude-opus-5-5,on,3,resume_from_log,,,replay,log replay,0.1097,0.11,,,,,,,,,,,,0.0003
+claude-opus-5-5,on,3,resume_from_log,,7,model_call,,0.1118,1.1536,1103,2,78,1023,51,0.001623,ok,1,open_vault,tool_use,,1.0418
+claude-opus-5-5,on,3,resume_from_log,,7,tool_call,open_vault,1.1554,1.3943,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2389
+claude-opus-5-5,on,3,resume_from_log,,8,model_call,,1.3964,2.2532,1182,2,79,1101,50,0.001623,ok,1,open_vault,tool_use,,0.8568
+claude-opus-5-5,on,3,resume_from_log,,8,tool_call,open_vault,2.2555,2.5326,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2772
+claude-opus-5-5,on,3,resume_from_log,,9,model_call,,2.5345,3.8423,1254,2,72,1180,93,0.002464,ok,1,submit_total,tool_use,,1.3078
+claude-opus-5-5,on,3,resume_from_log,,9,tool_call,submit_total,3.845,3.845,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,on,3,resume_from_log,,10,model_call,,3.8465,4.8035,1369,2,115,1252,34,0.001513,ok,1,,end_turn,"The 8 vaults in the chain hold 3,983 coins in total, and the submission was accepted.",0.9569
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,,other,process start-up,0.0,0.1195,,,,,,,,,,,,0.1195
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,1,model_call,,0.1223,1.2489,636,4,632,0,50,0.004176,ok,1,open_vault,tool_use,,1.1267
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,1,tool_call,open_vault,1.2512,1.6133,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.3621
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,2,model_call,,1.6149,2.4082,714,2,80,632,50,0.001534,ok,1,open_vault,tool_use,,0.7933
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,2,tool_call,open_vault,2.4104,2.6641,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2538
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,3,model_call,,2.6659,3.5924,793,2,79,712,51,0.001565,ok,1,open_vault,tool_use,,0.9265
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,3,tool_call,open_vault,3.5978,3.8801,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2823
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,4,model_call,,3.882,4.673,872,2,79,791,50,0.001561,ok,1,open_vault,tool_use,,0.791
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,4,tool_call,open_vault,4.6751,4.9202,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2451
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,5,model_call,,4.9217,5.8444,949,2,77,870,49,0.001547,ok,1,open_vault,tool_use,,0.9227
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,5,tool_call,open_vault,5.8466,6.1301,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2835
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,6,model_call,,6.1316,7.0691,1025,2,76,947,49,0.001557,ok,1,open_vault,tool_use,,0.9375
+claude-opus-5-5,on,3,original_stopped,restart_from_scratch,6,tool_call,open_vault,7.0718,7.3692,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2974
+claude-opus-5-5,on,3,restart_from_scratch,,,other,process start-up,0.0,0.1278,,,,,,,,,,,,0.1278
+claude-opus-5-5,on,3,restart_from_scratch,,1,model_call,,0.1306,1.2006,636,4,0,632,50,0.001142,ok,1,open_vault,tool_use,,1.07
+claude-opus-5-5,on,3,restart_from_scratch,,1,tool_call,open_vault,1.2026,1.4448,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2423
+claude-opus-5-5,on,3,restart_from_scratch,,2,model_call,,1.4464,2.3428,714,2,0,712,50,0.00115,ok,1,open_vault,tool_use,,0.8963
+claude-opus-5-5,on,3,restart_from_scratch,,2,tool_call,open_vault,2.3459,2.584,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2382
+claude-opus-5-5,on,3,restart_from_scratch,,3,model_call,,2.5859,3.5121,793,2,0,791,51,0.001186,ok,1,open_vault,tool_use,,0.9261
+claude-opus-5-5,on,3,restart_from_scratch,,3,tool_call,open_vault,3.5145,3.7651,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2507
+claude-opus-5-5,on,3,restart_from_scratch,,4,model_call,,3.7668,4.7841,872,2,0,870,50,0.001182,ok,1,open_vault,tool_use,,1.0173
+claude-opus-5-5,on,3,restart_from_scratch,,4,tool_call,open_vault,4.7871,5.0503,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2632
+claude-opus-5-5,on,3,restart_from_scratch,,5,model_call,,5.0538,6.1178,949,2,0,947,49,0.001177,ok,1,open_vault,tool_use,,1.064
+claude-opus-5-5,on,3,restart_from_scratch,,5,tool_call,open_vault,6.1202,6.4024,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2822
+claude-opus-5-5,on,3,restart_from_scratch,,6,model_call,,6.4042,7.4045,1025,2,0,1023,49,0.001193,ok,1,open_vault,tool_use,,1.0003
+claude-opus-5-5,on,3,restart_from_scratch,,6,tool_call,open_vault,7.407,7.7094,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.3024
+claude-opus-5-5,on,3,restart_from_scratch,,7,model_call,,7.7115,8.7108,1103,2,78,1023,51,0.001623,ok,1,open_vault,tool_use,,0.9993
+claude-opus-5-5,on,3,restart_from_scratch,,7,tool_call,open_vault,8.7129,8.9635,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2506
+claude-opus-5-5,on,3,restart_from_scratch,,8,model_call,,8.9648,9.9087,1182,2,79,1101,50,0.001623,ok,1,open_vault,tool_use,,0.9438
+claude-opus-5-5,on,3,restart_from_scratch,,8,tool_call,open_vault,9.9178,10.2003,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2825
+claude-opus-5-5,on,3,restart_from_scratch,,9,model_call,,10.2022,11.4974,1254,2,72,1180,93,0.002464,ok,1,submit_total,tool_use,,1.2953
+claude-opus-5-5,on,3,restart_from_scratch,,9,tool_call,submit_total,11.5004,11.5004,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,on,3,restart_from_scratch,,10,model_call,,11.5021,12.4741,1369,2,115,1252,34,0.001513,ok,1,,end_turn,"The 8 vaults in the chain hold 3,983 coins in total, and the submission was accepted.",0.972
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,,other,process start-up,0.0,0.1331,,,,,,,,,,,,0.1331
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,1,model_call,,0.1349,2.1762,636,4,632,0,50,0.004176,ok,1,open_vault,tool_use,,2.0413
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,1,tool_call,open_vault,2.1783,2.4552,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2769
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,2,model_call,,2.4565,7.6801,714,2,80,632,50,0.001534,ok,1,open_vault,tool_use,,5.2236
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,2,tool_call,open_vault,7.6819,7.9247,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2428
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,3,model_call,,7.9256,13.0331,793,2,79,712,51,0.001565,ok,1,open_vault,tool_use,,5.1074
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,3,tool_call,open_vault,13.0352,13.2786,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2435
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,4,model_call,,13.2795,16.7148,872,2,79,791,50,0.001561,ok,1,open_vault,tool_use,,3.4353
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,4,tool_call,open_vault,16.7167,16.959,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2423
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,5,model_call,,16.9601,20.9314,949,2,77,870,49,0.001547,ok,1,open_vault,tool_use,,3.9712
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,5,tool_call,open_vault,20.9332,21.1737,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2404
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,6,model_call,,21.175,26.2905,1025,2,76,947,49,0.001557,ok,1,open_vault,tool_use,,5.1155
+claude-opus-5-5,on,4,original_stopped,restart_from_scratch,6,tool_call,open_vault,26.293,26.5938,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.3009
+claude-opus-5-5,on,4,restart_from_scratch,,,other,process start-up,0.0,0.1089,,,,,,,,,,,,0.1089
+claude-opus-5-5,on,4,restart_from_scratch,,1,model_call,,0.1114,2.7527,636,4,0,632,50,0.001142,ok,1,open_vault,tool_use,,2.6413
+claude-opus-5-5,on,4,restart_from_scratch,,1,tool_call,open_vault,2.7554,3.0065,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2512
+claude-opus-5-5,on,4,restart_from_scratch,,2,model_call,,3.0088,6.5292,714,2,0,712,50,0.00115,ok,1,open_vault,tool_use,,3.5204
+claude-opus-5-5,on,4,restart_from_scratch,,2,tool_call,open_vault,6.5313,6.8062,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2748
+claude-opus-5-5,on,4,restart_from_scratch,,3,model_call,,6.8079,9.7231,793,2,0,791,51,0.001186,ok,1,open_vault,tool_use,,2.9152
+claude-opus-5-5,on,4,restart_from_scratch,,3,tool_call,open_vault,9.7259,10.0684,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.3424
+claude-opus-5-5,on,4,restart_from_scratch,,4,model_call,,10.0698,13.6058,872,2,0,870,50,0.001182,ok,1,open_vault,tool_use,,3.5361
+claude-opus-5-5,on,4,restart_from_scratch,,4,tool_call,open_vault,13.6095,13.9079,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2983
+claude-opus-5-5,on,4,restart_from_scratch,,5,model_call,,13.91,18.985,949,2,0,947,49,0.001177,ok,1,open_vault,tool_use,,5.075
+claude-opus-5-5,on,4,restart_from_scratch,,5,tool_call,open_vault,18.9876,19.2469,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2593
+claude-opus-5-5,on,4,restart_from_scratch,,6,model_call,,19.248,20.8789,1025,2,0,1023,49,0.001193,ok,1,open_vault,tool_use,,1.6309
+claude-opus-5-5,on,4,restart_from_scratch,,6,tool_call,open_vault,20.881,21.1926,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.3116
+claude-opus-5-5,on,4,restart_from_scratch,,7,model_call,,21.1938,22.792,1103,2,78,1023,51,0.001623,ok,1,open_vault,tool_use,,1.5983
+claude-opus-5-5,on,4,restart_from_scratch,,7,tool_call,open_vault,22.7934,23.0345,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2411
+claude-opus-5-5,on,4,restart_from_scratch,,8,model_call,,23.0359,24.7104,1182,2,79,1101,50,0.001623,ok,1,open_vault,tool_use,,1.6745
+claude-opus-5-5,on,4,restart_from_scratch,,8,tool_call,open_vault,24.7122,24.9923,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2801
+claude-opus-5-5,on,4,restart_from_scratch,,9,model_call,,24.9936,27.2156,1254,2,72,1180,93,0.002464,ok,1,submit_total,tool_use,,2.222
+claude-opus-5-5,on,4,restart_from_scratch,,9,tool_call,submit_total,27.2178,27.2178,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,on,4,restart_from_scratch,,10,model_call,,27.2185,29.1191,1369,2,115,1252,30,0.001433,ok,1,,end_turn,"The total was accepted: the 8 vaults in the chain hold 3,983 coins.",1.9006
+claude-opus-5-5,on,4,original_stopped,resume_from_log,,other,process start-up,0.0,0.1268,,,,,,,,,,,,0.1268
+claude-opus-5-5,on,4,original_stopped,resume_from_log,1,model_call,,0.1295,1.3833,637,4,633,0,50,0.004181,ok,1,open_vault,tool_use,,1.2538
+claude-opus-5-5,on,4,original_stopped,resume_from_log,1,tool_call,open_vault,1.389,1.7531,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.3641
+claude-opus-5-5,on,4,original_stopped,resume_from_log,2,model_call,,1.7547,2.7175,715,2,80,633,50,0.001535,ok,1,open_vault,tool_use,,0.9628
+claude-opus-5-5,on,4,original_stopped,resume_from_log,2,tool_call,open_vault,2.7193,2.9938,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2745
+claude-opus-5-5,on,4,original_stopped,resume_from_log,3,model_call,,2.9954,4.1636,794,2,79,713,51,0.001566,ok,1,open_vault,tool_use,,1.1682
+claude-opus-5-5,on,4,original_stopped,resume_from_log,3,tool_call,open_vault,4.166,4.4194,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2533
+claude-opus-5-5,on,4,original_stopped,resume_from_log,4,model_call,,4.4206,5.4935,873,2,79,792,50,0.001561,ok,1,open_vault,tool_use,,1.0729
+claude-opus-5-5,on,4,original_stopped,resume_from_log,4,tool_call,open_vault,5.4954,5.7373,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2419
+claude-opus-5-5,on,4,original_stopped,resume_from_log,5,model_call,,5.7395,6.8453,950,2,77,871,49,0.001547,ok,1,open_vault,tool_use,,1.1059
+claude-opus-5-5,on,4,original_stopped,resume_from_log,5,tool_call,open_vault,6.8474,7.1029,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2556
+claude-opus-5-5,on,4,original_stopped,resume_from_log,6,model_call,,7.1047,8.1602,1026,2,76,948,49,0.001558,ok,1,open_vault,tool_use,,1.0555
+claude-opus-5-5,on,4,original_stopped,resume_from_log,6,tool_call,open_vault,8.1625,8.4224,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.26
+claude-opus-5-5,on,4,resume_from_log,,,other,process start-up,0.0,0.1106,,,,,,,,,,,,0.1106
+claude-opus-5-5,on,4,resume_from_log,,,replay,log replay,0.1113,0.1117,,,,,,,,,,,,0.0004
+claude-opus-5-5,on,4,resume_from_log,,7,model_call,,0.1135,1.1026,1104,2,78,1024,51,0.001623,ok,1,open_vault,tool_use,,0.9892
+claude-opus-5-5,on,4,resume_from_log,,7,tool_call,open_vault,1.1051,1.35,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2449
+claude-opus-5-5,on,4,resume_from_log,,8,model_call,,1.352,2.3327,1183,2,79,1102,50,0.001623,ok,1,open_vault,tool_use,,0.9807
+claude-opus-5-5,on,4,resume_from_log,,8,tool_call,open_vault,2.3349,2.5762,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2414
+claude-opus-5-5,on,4,resume_from_log,,9,model_call,,2.578,3.8849,1255,2,72,1181,93,0.002464,ok,1,submit_total,tool_use,,1.3069
+claude-opus-5-5,on,4,resume_from_log,,9,tool_call,submit_total,3.888,3.888,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,on,4,resume_from_log,,10,model_call,,3.8897,4.9305,1370,2,115,1253,33,0.001494,ok,1,,end_turn,"The 8 vaults in the chain hold 3,983 coins in total, and that total was accepted.",1.0409
+claude-opus-5-5,on,5,original_stopped,resume_from_log,,other,process start-up,0.0,0.103,,,,,,,,,,,,0.103
+claude-opus-5-5,on,5,original_stopped,resume_from_log,1,model_call,,0.1054,1.1621,635,4,631,0,50,0.004171,ok,1,open_vault,tool_use,,1.0567
+claude-opus-5-5,on,5,original_stopped,resume_from_log,1,tool_call,open_vault,1.1639,1.447,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2831
+claude-opus-5-5,on,5,original_stopped,resume_from_log,2,model_call,,1.4492,2.429,713,2,80,631,50,0.001534,ok,1,open_vault,tool_use,,0.9797
+claude-opus-5-5,on,5,original_stopped,resume_from_log,2,tool_call,open_vault,2.431,2.6898,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2588
+claude-opus-5-5,on,5,original_stopped,resume_from_log,3,model_call,,2.6911,3.5984,792,2,79,711,51,0.001565,ok,1,open_vault,tool_use,,0.9073
+claude-opus-5-5,on,5,original_stopped,resume_from_log,3,tool_call,open_vault,3.6003,3.8573,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2569
+claude-opus-5-5,on,5,original_stopped,resume_from_log,4,model_call,,3.8615,4.8328,871,2,79,790,50,0.001561,ok,1,open_vault,tool_use,,0.9714
+claude-opus-5-5,on,5,original_stopped,resume_from_log,4,tool_call,open_vault,4.835,5.1567,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.3217
+claude-opus-5-5,on,5,original_stopped,resume_from_log,5,model_call,,5.158,6.3978,948,2,77,869,49,0.001547,ok,1,open_vault,tool_use,,1.2398
+claude-opus-5-5,on,5,original_stopped,resume_from_log,5,tool_call,open_vault,6.4001,6.6584,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.2583
+claude-opus-5-5,on,5,original_stopped,resume_from_log,6,model_call,,6.6597,7.6756,1024,2,76,946,49,0.001557,ok,1,open_vault,tool_use,,1.0158
+claude-opus-5-5,on,5,original_stopped,resume_from_log,6,tool_call,open_vault,7.6819,7.9454,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2635
+claude-opus-5-5,on,5,resume_from_log,,,other,process start-up,0.0,0.1356,,,,,,,,,,,,0.1356
+claude-opus-5-5,on,5,resume_from_log,,,replay,log replay,0.1362,0.1366,,,,,,,,,,,,0.0004
+claude-opus-5-5,on,5,resume_from_log,,7,model_call,,0.1386,1.139,1102,2,78,1022,51,0.001622,ok,1,open_vault,tool_use,,1.0004
+claude-opus-5-5,on,5,resume_from_log,,7,tool_call,open_vault,1.1412,1.4093,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2681
+claude-opus-5-5,on,5,resume_from_log,,8,model_call,,1.4108,2.2935,1181,2,79,1100,50,0.001623,ok,1,open_vault,tool_use,,0.8827
+claude-opus-5-5,on,5,resume_from_log,,8,tool_call,open_vault,2.2972,2.5539,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2567
+claude-opus-5-5,on,5,resume_from_log,,9,model_call,,2.5556,4.0503,1253,2,72,1179,93,0.002464,ok,1,submit_total,tool_use,,1.4947
+claude-opus-5-5,on,5,resume_from_log,,9,tool_call,submit_total,4.053,4.0531,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,on,5,resume_from_log,,10,model_call,,4.0547,4.8575,1368,2,115,1251,34,0.001513,ok,1,,end_turn,"The 8 vaults in the chain hold 3,983 coins in total, and the submission was accepted.",0.8028
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,,other,process start-up,0.0,0.132,,,,,,,,,,,,0.132
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,1,model_call,,0.1348,1.2427,637,4,633,0,50,0.004181,ok,1,open_vault,tool_use,,1.1078
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,1,tool_call,open_vault,1.2455,1.5148,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2693
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,2,model_call,,1.5161,2.3719,715,2,80,633,50,0.001535,ok,1,open_vault,tool_use,,0.8558
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,2,tool_call,open_vault,2.3739,2.6328,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.2589
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,3,model_call,,2.6348,3.5397,794,2,79,713,51,0.001566,ok,1,open_vault,tool_use,,0.9049
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,3,tool_call,open_vault,3.5425,3.7927,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2502
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,4,model_call,,3.7947,4.5866,873,2,79,792,50,0.001561,ok,1,open_vault,tool_use,,0.7919
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,4,tool_call,open_vault,4.5888,4.8779,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2891
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,5,model_call,,4.8793,5.6877,950,2,77,871,49,0.001547,ok,1,open_vault,tool_use,,0.8085
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,5,tool_call,open_vault,5.6898,5.9398,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.25
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,6,model_call,,5.9413,6.8854,1026,2,76,948,49,0.001558,ok,1,open_vault,tool_use,,0.9441
+claude-opus-5-5,on,5,original_stopped,restart_from_scratch,6,tool_call,open_vault,6.8875,7.1597,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2722
+claude-opus-5-5,on,5,restart_from_scratch,,,other,process start-up,0.0,0.109,,,,,,,,,,,,0.109
+claude-opus-5-5,on,5,restart_from_scratch,,1,model_call,,0.1115,1.2832,637,4,0,633,50,0.001143,ok,1,open_vault,tool_use,,1.1718
+claude-opus-5-5,on,5,restart_from_scratch,,1,tool_call,open_vault,1.2851,1.5499,,,,,,,ok,,,,"{""key"": ""0-5eed""} -> {""coins"": 575, ""next_key"": ""1-2a35""}",0.2648
+claude-opus-5-5,on,5,restart_from_scratch,,2,model_call,,1.5517,2.4033,715,2,0,713,50,0.001151,ok,1,open_vault,tool_use,,0.8516
+claude-opus-5-5,on,5,restart_from_scratch,,2,tool_call,open_vault,2.4058,2.7152,,,,,,,ok,,,,"{""key"": ""1-2a35""} -> {""coins"": 647, ""next_key"": ""2-bb8b""}",0.3094
+claude-opus-5-5,on,5,restart_from_scratch,,3,model_call,,2.7165,3.5583,794,2,0,792,51,0.001186,ok,1,open_vault,tool_use,,0.8418
+claude-opus-5-5,on,5,restart_from_scratch,,3,tool_call,open_vault,3.5629,3.8144,,,,,,,ok,,,,"{""key"": ""2-bb8b""} -> {""coins"": 435, ""next_key"": ""3-0deb""}",0.2515
+claude-opus-5-5,on,5,restart_from_scratch,,4,model_call,,3.8155,4.7935,873,2,0,871,50,0.001182,ok,1,open_vault,tool_use,,0.978
+claude-opus-5-5,on,5,restart_from_scratch,,4,tool_call,open_vault,4.7952,5.0392,,,,,,,ok,,,,"{""key"": ""3-0deb""} -> {""coins"": 696, ""next_key"": ""4-2886""}",0.2441
+claude-opus-5-5,on,5,restart_from_scratch,,5,model_call,,5.0402,5.9595,950,2,0,948,49,0.001178,ok,1,open_vault,tool_use,,0.9194
+claude-opus-5-5,on,5,restart_from_scratch,,5,tool_call,open_vault,5.9615,6.2004,,,,,,,ok,,,,"{""key"": ""4-2886""} -> {""coins"": 432, ""next_key"": ""5-4505""}",0.239
+claude-opus-5-5,on,5,restart_from_scratch,,6,model_call,,6.2014,7.1072,1026,2,0,1024,49,0.001193,ok,1,open_vault,tool_use,,0.9057
+claude-opus-5-5,on,5,restart_from_scratch,,6,tool_call,open_vault,7.1092,7.3817,,,,,,,ok,,,,"{""key"": ""5-4505""} -> {""coins"": 219, ""next_key"": ""6-e5f8""}",0.2725
+claude-opus-5-5,on,5,restart_from_scratch,,7,model_call,,7.383,8.2578,1104,2,78,1024,51,0.001623,ok,1,open_vault,tool_use,,0.8748
+claude-opus-5-5,on,5,restart_from_scratch,,7,tool_call,open_vault,8.2595,8.5497,,,,,,,ok,,,,"{""key"": ""6-e5f8""} -> {""coins"": 114, ""next_key"": ""7-6c33""}",0.2902
+claude-opus-5-5,on,5,restart_from_scratch,,8,model_call,,8.5514,9.3484,1183,2,79,1102,50,0.001623,ok,1,open_vault,tool_use,,0.797
+claude-opus-5-5,on,5,restart_from_scratch,,8,tool_call,open_vault,9.3507,9.6068,,,,,,,ok,,,,"{""key"": ""7-6c33""} -> {""coins"": 865, ""next_key"": null}",0.2562
+claude-opus-5-5,on,5,restart_from_scratch,,9,model_call,,9.6082,10.9116,1255,2,72,1181,93,0.002464,ok,1,submit_total,tool_use,,1.3034
+claude-opus-5-5,on,5,restart_from_scratch,,9,tool_call,submit_total,10.9148,10.9148,,,,,,,ok,,,,"{""total"": 3983} -> {""accepted"": true, ""received"": 3983}",0.0
+claude-opus-5-5,on,5,restart_from_scratch,,10,model_call,,10.9162,11.9598,1370,2,115,1253,34,0.001514,ok,1,,end_turn,"The 8 vaults in the chain hold 3,983 coins in total, and the submission was accepted.",1.0437

@@ -1,0 +1,122 @@
+[
+ {
+  "trial": 1,
+  "run": "original_stopped",
+  "order_in_trial": 0,
+  "exit_code": 75,
+  "wall_s": 12.616,
+  "log": "trial1_original.jsonl"
+ },
+ {
+  "trial": 1,
+  "run": "resume_from_log",
+  "order_in_trial": 1,
+  "exit_code": 0,
+  "wall_s": 7.621,
+  "log": "trial1_resume.jsonl"
+ },
+ {
+  "trial": 1,
+  "run": "restart_from_scratch",
+  "order_in_trial": 2,
+  "exit_code": 0,
+  "wall_s": 22.011,
+  "log": "trial1_restart.jsonl"
+ },
+ {
+  "trial": 2,
+  "run": "original_stopped",
+  "order_in_trial": 0,
+  "exit_code": 75,
+  "wall_s": 12.928,
+  "log": "trial2_original.jsonl"
+ },
+ {
+  "trial": 2,
+  "run": "restart_from_scratch",
+  "order_in_trial": 1,
+  "exit_code": 0,
+  "wall_s": 20.631,
+  "log": "trial2_restart.jsonl"
+ },
+ {
+  "trial": 2,
+  "run": "resume_from_log",
+  "order_in_trial": 2,
+  "exit_code": 0,
+  "wall_s": 7.758,
+  "log": "trial2_resume.jsonl"
+ },
+ {
+  "trial": 3,
+  "run": "original_stopped",
+  "order_in_trial": 0,
+  "exit_code": 75,
+  "wall_s": 12.514,
+  "log": "trial3_original.jsonl"
+ },
+ {
+  "trial": 3,
+  "run": "resume_from_log",
+  "order_in_trial": 1,
+  "exit_code": 0,
+  "wall_s": 8.104,
+  "log": "trial3_resume.jsonl"
+ },
+ {
+  "trial": 3,
+  "run": "restart_from_scratch",
+  "order_in_trial": 2,
+  "exit_code": 0,
+  "wall_s": 20.794,
+  "log": "trial3_restart.jsonl"
+ },
+ {
+  "trial": 4,
+  "run": "original_stopped",
+  "order_in_trial": 0,
+  "exit_code": 75,
+  "wall_s": 13.739,
+  "log": "trial4_original.jsonl"
+ },
+ {
+  "trial": 4,
+  "run": "restart_from_scratch",
+  "order_in_trial": 1,
+  "exit_code": 0,
+  "wall_s": 20.099,
+  "log": "trial4_restart.jsonl"
+ },
+ {
+  "trial": 4,
+  "run": "resume_from_log",
+  "order_in_trial": 2,
+  "exit_code": 0,
+  "wall_s": 7.595,
+  "log": "trial4_resume.jsonl"
+ },
+ {
+  "trial": 5,
+  "run": "original_stopped",
+  "order_in_trial": 0,
+  "exit_code": 75,
+  "wall_s": 12.903,
+  "log": "trial5_original.jsonl"
+ },
+ {
+  "trial": 5,
+  "run": "resume_from_log",
+  "order_in_trial": 1,
+  "exit_code": 0,
+  "wall_s": 8.148,
+  "log": "trial5_resume.jsonl"
+ },
+ {
+  "trial": 5,
+  "run": "restart_from_scratch",
+  "order_in_trial": 2,
+  "exit_code": 0,
+  "wall_s": 20.201,
+  "log": "trial5_restart.jsonl"
+ }
+]

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume vs restart: a measured agent run</title>
+<style>
+  :root { --ink:#1b1f24; --muted:#5b6470; --rule:#d9dde3; --bg:#ffffff;
+          --model:#2f4b7c; --open_vault:#e69f00; --submit_total:#009e73;
+          --other:#a9afb8; --fail:#c1121f; --replay:#7b2cbf; }
+  html,body { margin:0; background:var(--bg); color:var(--ink);
+              font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  main { max-width:1240px; margin:0 auto; padding:28px 20px 40px; }
+  h1 { font-size:23px; line-height:1.25; margin:0 0 6px; font-weight:680; letter-spacing:-.005em; max-width:1060px; }
+  h2 { font-size:15px; margin:22px 0 6px; font-weight:680; }
+  p.sub { margin:0 0 14px; color:var(--muted); max-width:1060px; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; margin:0 0 10px; font-size:12.5px; color:var(--muted); }
+  .legend span.k { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+  .legend svg { flex:none; }
+  #chart { position:relative; }
+  #chart svg { display:block; width:100%; height:auto; overflow:visible; }
+  .lane-title { font-weight:680; font-size:13.5px; fill:var(--ink); }
+  .lane-tag { font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; fill:#14613f; }
+  .lane-sum { font-size:13px; fill:var(--ink); }
+  .rowlab { font-size:11px; fill:var(--muted); }
+  .grouplab { font-size:12px; font-weight:680; fill:var(--ink); }
+  .endlab { font-size:11.5px; fill:var(--ink); font-variant-numeric:tabular-nums; }
+  .brk { font-size:11.5px; fill:var(--muted); }
+  .num { font-size:9.5px; fill:var(--muted); pointer-events:none; }
+  .axis text { font-size:11px; fill:var(--muted); }
+  .axis line, .axis path { stroke:var(--rule); }
+  .grid line { stroke:#eef0f3; }
+  .base { stroke:var(--rule); }
+  .step { cursor:default; }
+  .step.hl { stroke:#000; stroke-width:1.5px; fill-opacity:1 !important; }
+  .dim .step:not(.hl) { opacity:.5; }
+  #tip { position:absolute; pointer-events:none; opacity:0; transition:opacity .08s; z-index:5;
+         background:#fff; border:1px solid #c9ced6; border-radius:6px; box-shadow:0 4px 18px rgba(0,0,0,.13);
+         padding:9px 11px; width:330px; font-size:12.5px; line-height:1.4; }
+  #tip b.h { display:block; font-size:13px; margin-bottom:3px; }
+  #tip .q { color:var(--muted); font-style:italic; margin:4px 0; word-break:break-word; }
+  #tip table { border-collapse:collapse; width:100%; margin-top:5px; }
+  #tip td { padding:1px 0; vertical-align:top; }
+  #tip td:first-child { color:var(--muted); padding-right:8px; white-space:nowrap; }
+  #tip .if { margin-top:6px; padding-top:6px; border-top:1px solid var(--rule); }
+  .tag { font-size:10px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; border-radius:3px; padding:0 4px; margin-left:4px; white-space:nowrap; }
+  .tag.o { background:#e4f1ea; color:#14613f; } .tag.c { background:#e6ecf7; color:#27457e; } .tag.e { background:#fbeed3; color:#7a5200; }
+  .tablewrap { overflow-x:auto; }
+  table.data { border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; min-width:900px; }
+  table.data caption { text-align:left; color:var(--muted); padding-bottom:6px; caption-side:top; max-width:1060px; }
+  table.data th, table.data td { padding:4px 8px; border-bottom:1px solid var(--rule); text-align:right; white-space:nowrap; }
+  table.data th { font-weight:600; color:var(--muted); vertical-align:bottom; white-space:normal; }
+  table.data th:nth-child(-n+3), table.data td:nth-child(-n+3) { text-align:left; }
+  table.data tr.drawn td { background:#f6f8fb; }
+  table.data tr.first td { border-top:2px solid #b9c0ca; }
+  table.data .r { color:var(--muted); }
+  .foot { margin-top:14px; color:var(--muted); font-size:12.5px; max-width:1060px; }
+  .foot p { margin:0 0 7px; } .foot b { color:var(--ink); font-weight:600; }
+  .foot a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="legend" id="legend"></div>
+  <div id="chart"><div id="tip" role="status"></div></div>
+  <h2>Table view</h2>
+  <div class="tablewrap" id="table"></div>
+  <div class="foot" id="foot"></div>
+</main>
+<script>/*__D3__*/</script>
+<script>
+const DATA = /*__DATA__*/;
+(function () {
+  const S = DATA.steps, RUNS = DATA.runs, K = DATA.summary, T = DATA.trace, STOP = DATA.stop_after, DM = DATA.drawn_model;
+  const f0 = d3.format(",.0f"), f1 = d3.format(",.1f"), f2 = d3.format(",.2f"), f3 = d3.format(",.3f"), f4 = d3.format(",.4f");
+  const usd = v => "$" + f3(v), sec = v => f1(v) + " s", ms = s => f2(s * 1000) + " ms";
+  const rng = (a, fmt) => a.min === a.max ? "" : ` (${fmt(a.min)} to ${fmt(a.max)})`;
+  const pct = v => f0(v * 100) + "%";
+  const TAG = { o: '<span class="tag o">observed</span>', c: '<span class="tag c">computed</span>', e: '<span class="tag e">estimate</span>' };
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const colour = d => d.type === "model_call" ? css("--model") : d.type === "other" ? css("--other")
+                    : d.type === "replay" ? css("--replay") : css("--" + d.name);
+  const k = (caching, run) => K[`${DM}|${caching}|${run}`];
+  const Aoff = k("off", "original_stopped"), Aon = k("on", "original_stopped");
+  const Boff = k("off", "restart_from_scratch"), Bon = k("on", "restart_from_scratch");
+  const Coff = k("off", "resume_from_log"), Con = k("on", "resume_from_log");
+  const nSteps = Boff.model_calls.median, nTrials = Coff.n;
+
+  // ---------- words (every number comes from DATA) ----------
+  document.getElementById("title").textContent =
+    `Stopped after step ${STOP} of ${nSteps}, this agent finished in ${sec(Coff.time_to_done_s.median)} for ${usd(Coff.cost_usd.median)} when it resumed from its event log, and in ${sec(Boff.time_to_done_s.median)} for ${usd(Boff.cost_usd.median)} when it restarted. Prompt caching cut the resume to ${usd(Con.cost_usd.median)} and did not make it faster.`;
+  document.getElementById("sub").innerHTML =
+    `A ${nSteps}-step tool-using task run live on <code>${DM}</code>, ${DATA.date}. ${nTrials} trials of each recovery with prompt caching off and ${nTrials} with it on. ` +
+    `Headline figures are medians of ${nTrials}. Times and token counts are observed; dollars are tokens × list price.`;
+
+  const sw = (c, o) => `<svg width="16" height="12"><rect x="1" y="1" width="14" height="10" rx="1.5" fill="${c}" fill-opacity="${o || 1}"/></svg>`;
+  document.getElementById("legend").innerHTML = [
+    `<span class="k"><svg width="30" height="14"><rect x="1" y="1" width="12" height="12" rx="1" fill="${css("--model")}"/><rect x="16" y="8" width="12" height="5" rx="1" fill="${css("--model")}"/></svg>model call: width = time, height = cost</span>`,
+    `<span class="k"><svg width="16" height="12"><rect x="1" y="8" width="14" height="3" fill="${css("--open_vault")}"/></svg>tool call: open_vault</span>`,
+    `<span class="k"><svg width="8" height="16"><rect x="2" y="0" width="3" height="16" rx="1" fill="${css("--submit_total")}"/></svg>tool call: submit_total</span>`,
+    `<span class="k"><svg width="16" height="12"><rect x="1" y="8" width="14" height="3" fill="${css("--other")}"/></svg>other (process start-up)</span>`,
+    `<span class="k"><svg width="8" height="16"><rect x="2" y="0" width="3" height="16" rx="1" fill="${css("--replay")}"/></svg>log replay</span>`,
+    `<span class="k">tall sliver = step too short to draw to scale</span>`,
+    `<span class="k">${sw(css("--model"), .42)}paler = work done a second time</span>`,
+    `<span class="k"><svg width="12" height="12"><path d="M2 2 L10 10 M10 2 L2 10" stroke="${css("--fail")}" stroke-width="2.2"/></svg>process killed</span>`].join("");
+
+  // ---------- what is drawn ----------
+  const pick = (caching, run, of) => d => d.caching === caching && d.run === run && (of == null || d.original_for === of);
+  const LANES = [
+    { cls: "lane-run", title: "What happened",
+      sum: `Killed right after step ${STOP}. By then it had run for ${sec(Aoff.wall_s.median)}${rng(Aoff.wall_s, f1)} and spent <tspan font-weight="680">${usd(Aoff.cost_usd.median)}</tspan> with caching off, ${usd(Aon.cost_usd.median)} with caching on.`,
+      groups: [{ label: "caching off", sel: pick("off", "original_stopped", "resume_from_log"), kind: "original" }] },
+    { cls: "lane-restart", title: "Recovery A · restart from scratch",
+      sum: `Runs all ${nSteps} steps. Done in <tspan font-weight="680">${sec(Boff.time_to_done_s.median)}</tspan>${rng(Boff.time_to_done_s, f1)} for <tspan font-weight="680">${usd(Boff.cost_usd.median)}</tspan>. With caching on (in the table, not drawn): ${sec(Bon.time_to_done_s.median)} for ${usd(Bon.cost_usd.median)}.`,
+      groups: [{ label: "caching off", sel: pick("off", "restart_from_scratch"), kind: "restart" }] },
+    { cls: "lane-resume", title: "Recovery B · resume from the event log",
+      sum: `Reads ${f0(Coff.log_events_replayed.median)} logged events in ${ms(Coff.replay_s.median)}, then runs steps ${STOP + 1} to ${nSteps}. Caching off: <tspan font-weight="680">${sec(Coff.time_to_done_s.median)}</tspan>${rng(Coff.time_to_done_s, f1)} for <tspan font-weight="680">${usd(Coff.cost_usd.median)}</tspan>. Caching on: <tspan font-weight="680">${sec(Con.time_to_done_s.median)}</tspan>${rng(Con.time_to_done_s, f1)} for <tspan font-weight="680">${usd(Con.cost_usd.median)}</tspan>.`,
+      groups: [{ label: "caching off", sel: pick("off", "resume_from_log"), kind: "resume" },
+               { label: "caching on", sel: pick("on", "resume_from_log"), kind: "resume" }] }];
+  const drawnRows = RUNS.filter(d => d.model === DM && LANES.some(L => L.groups.some(g => g.sel(d))));
+
+  // ---------- geometry ----------
+  const W = 1200, M = { l: 62, r: 138 }, IW = W - M.l - M.r;
+  const HEAD = 40, CAP = 34, RH = 18, RG = 5, LGAP = 22, AX = 34;
+  const trials = Array.from(new Set(drawnRows.map(d => d.trial))).sort(d3.ascending);
+  const GH = CAP + trials.length * (RH + RG);
+  const laneH = L => HEAD + L.groups.length * GH;
+  let yy = 0; LANES.forEach(L => { L.y = yy; yy += laneH(L) + LGAP; });
+  const H = yy - LGAP + AX + 4;
+  const xmax = Math.ceil(d3.max(drawnRows, d => d.wall_s));
+  const x = d3.scaleLinear().domain([0, xmax]).range([M.l, M.l + IW]);
+  const drawnSteps = S.filter(d => LANES.some(L => L.groups.some(g => g.sel(d))));
+  const cmax = d3.max(drawnSteps, d => d.cost_usd || 0);
+  const h = d3.scaleLinear().domain([0, cmax]).range([0, RH]);
+  const svg = d3.select("#chart").append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+    .attr("aria-label", `Timelines of a ${nSteps}-step agent on ${DM}. The original run is killed after step ${STOP}. With caching off, restarting finishes in a median ${sec(Boff.time_to_done_s.median)} for ${usd(Boff.cost_usd.median)} and resuming from the event log in ${sec(Coff.time_to_done_s.median)} for ${usd(Coff.cost_usd.median)}. With caching on, resuming takes ${sec(Con.time_to_done_s.median)} and costs ${usd(Con.cost_usd.median)}. The table below the chart has every figure.`);
+  const ticks = d3.range(0, xmax + 0.01, 2);
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - AX})`)
+    .call(d3.axisBottom(x).tickValues(ticks).tickFormat(d => d + " s").tickSizeOuter(0))
+    .append("text").attr("x", M.l + IW).attr("y", 30).attr("text-anchor", "end").text("seconds since the process was started");
+
+  // a bracket spans from the median start of its first step to the median end of its last step
+  function bracket(g, y, rows, label, colourName) {
+    if (!rows.length) return;
+    const lo = d3.min(rows, d => d.step), hi = d3.max(rows, d => d.step);
+    const x0 = x(d3.median(rows.filter(d => d.step === lo && d.type === "model_call"), d => d.start_s));
+    const x1 = x(d3.median(rows.filter(d => d.step === hi), d => d.end_s)) - 3;
+    g.append("path").attr("d", `M${x0},${y + CAP - 13}v-4H${x1}v4`).attr("fill", "none").attr("stroke", colourName);
+    g.append("text").attr("class", "brk").attr("x", x0).attr("y", y + CAP - 22).style("fill", colourName).text(label);
+  }
+
+  LANES.forEach(L => {
+    const g = svg.append("g").attr("class", L.cls).attr("transform", `translate(0,${L.y})`);
+    const t = g.append("text").attr("x", M.l).attr("y", 14);
+    t.append("tspan").attr("class", "lane-title").text(L.title);
+    t.append("tspan").attr("class", "lane-tag").attr("dx", 8).text(`observed · ${nTrials} trials per row group`);
+    g.append("text").attr("class", "lane-sum").attr("x", M.l).attr("y", 32).html(L.sum);
+    L.groups.forEach((G, gi) => {
+      const gy = HEAD + gi * GH, mine = S.filter(G.sel), R5 = RUNS.filter(d => d.model === DM && G.sel(d));
+      const KS = k(R5[0].caching, R5[0].run);
+      g.append("g").attr("class", "grid").selectAll("line").data(ticks).join("line")
+        .attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", gy + CAP - 4).attr("y2", gy + GH - RG + 2);
+      g.append("text").attr("class", "grouplab").attr("x", M.l - 8).attr("y", gy + CAP - 22).attr("text-anchor", "end").text(G.label);
+      const redo = d => G.kind === "restart" && d.step != null && d.step <= STOP;
+      const first = mine.filter(d => d.step != null && d.step <= STOP), rest = mine.filter(d => d.step != null && d.step > STOP);
+      if (G.kind === "original") bracket(g, gy, first, `steps 1 to ${STOP}`, css("--muted"));
+      if (G.kind === "restart") {
+        bracket(g, gy, first, `steps 1 to ${STOP} again: ${usd(KS.redone_cost_usd.median)}, ${sec(KS.time_to_stop_point_s.median)}`, css("--fail"));
+        bracket(g, gy, rest, `steps ${STOP + 1} to ${nSteps}: ${usd(KS.new_cost_usd.median)}`, css("--muted"));
+      }
+      if (G.kind === "resume") bracket(g, gy, rest, `steps ${STOP + 1} to ${nSteps}: ${usd(KS.new_cost_usd.median)}` +
+        (R5[0].caching === "on" ? `, ${pct(1 - Con.cost_usd.median / Coff.cost_usd.median)} less than with caching off: ${pct(KS.cache_read_tokens.median / KS.input_tokens.median)} of input tokens were read from the cache` : ""), css("--muted"));
+
+      trials.forEach((tr, r) => {
+        const y = gy + CAP + r * (RH + RG), rows = mine.filter(d => d.trial === tr), R = R5.find(d => d.trial === tr);
+        g.append("text").attr("class", "rowlab").attr("x", M.l - 8).attr("y", y + RH - 3).attr("text-anchor", "end").text("trial " + tr);
+        g.append("line").attr("class", "base").attr("x1", M.l).attr("x2", x(d3.max(rows, d => d.end_s))).attr("y1", y + RH + .5).attr("y2", y + RH + .5);
+        // steps too short to see (log replay, submit_total) are drawn last, 3 px wide and taller than the row
+        const tiny = d => d.type !== "model_call" && x(d.end_s) - x(d.start_s) < 2;
+        const ht = d => d.type === "model_call" ? Math.max(2, h(d.cost_usd)) : tiny(d) ? RH + 6 : 3;
+        g.selectAll(null).data(rows.slice().sort((a, b) => tiny(a) - tiny(b))).join("rect").attr("class", "step")
+          .attr("data-step", d => d.step == null ? d.type : d.step)
+          .attr("x", d => x(d.start_s) - (tiny(d) ? 1.5 : 0)).attr("y", d => y + RH - ht(d) + (tiny(d) ? 3 : 0)).attr("height", ht).attr("rx", 1)
+          .attr("width", d => tiny(d) ? 3 : Math.max(1, x(d.end_s) - x(d.start_s) - (d.type === "model_call" ? 1 : 0)))
+          .attr("fill", colour).attr("fill-opacity", d => redo(d) ? .42 : 1)
+          .each(function (d) { d3.select(this).datum({ ...d, redo: redo(d), R }); });
+        if (r === 0) g.selectAll(null).data(rows.filter(d => d.type === "model_call")).join("text").attr("class", "num")
+          .attr("x", d => (x(d.start_s) + x(d.end_s)) / 2).attr("y", y - 2).attr("text-anchor", "middle").text(d => d.step);
+        const xe = x(d3.max(rows, d => d.end_s));
+        if (G.kind === "original") {
+          g.append("path").attr("d", `M${xe + 4},${y + 5}l9,9m0,-9l-9,9`).attr("stroke", css("--fail")).attr("stroke-width", 2.2);
+          g.append("text").attr("class", "endlab").attr("x", xe + 19).attr("y", y + RH - 3).style("fill", css("--fail")).text(`killed at ${sec(R.wall_s)} · ${usd(R.cost_usd)}`);
+        } else {
+          g.append("text").attr("class", "endlab").attr("x", xe + 7).attr("y", y + RH - 3).text(`done ${sec(R.time_to_done_s)} · ${usd(R.cost_usd)}`);
+        }
+      });
+    });
+  });
+
+  // ---------- the one interaction: hover a step ----------
+  const tip = d3.select("#tip"), box = document.getElementById("chart");
+  const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]));
+  const runName = { original_stopped: "original run", restart_from_scratch: "restart", resume_from_log: "resume" };
+
+  function html(d) {
+    const when = `${f2(d.start_s)} to ${f2(d.end_s)} s (${d.duration_s < 0.0001 ? "under 0.1 ms" : d.duration_s < 0.01 ? ms(d.duration_s) : f2(d.duration_s) + " s"}) ${TAG.o}`;
+    const where = `${runName[d.run]}, caching ${d.caching}, trial ${d.trial}`;
+    if (d.type === "replay")
+      return `<b class="h">Log replay · ${where}</b><table>` + row("When", when) +
+        row("Events read", `${d.R.log_events_replayed} (${f1(d.R.log_bytes_replayed / 1024)} KB) ${TAG.o}`) +
+        row("State check", (d.R.replayed_state_matches ? "rebuilt conversation has the same hash as the one logged at step " + STOP : "MISMATCH") + ` ${TAG.o}`) +
+        row("Model spend", `0 tokens ${TAG.o}`) + `</table>` +
+        `<div class="if">Drawn 3 px wide so it can be seen. Its true width at this scale is ${d3.format(".3f")(d.duration_s * IW / xmax)} px.</div>`;
+    if (d.type === "other")
+      return `<b class="h">Process start-up · ${where}</b><table>` + row("When", when) + row("What", "Python starts and loads its modules before the agent does anything") + `</table>`;
+    if (d.type === "model_call")
+      return `<b class="h">Step ${d.step} · model call · ${where}</b>` + (d.detail ? `<div class="q">“${esc(d.detail)}”</div>` : "") + `<table>` + row("When", when) +
+        row("Input", `${f0(d.input_tokens)} tokens` + (d.caching === "on" ? `: ${f0(d.cache_read_tokens)} read from cache, ${f0(d.cache_write_tokens)} written to it, ${f0(d.uncached_input_tokens)} uncached` : "") + ` ${TAG.o}`) +
+        row("Output", `${f0(d.output_tokens)} tokens ${TAG.o}`) + row("Cost", `$${f4(d.cost_usd)} ${TAG.c}`) +
+        row("Asked for", d.tools_requested ? esc(d.tools_requested) : "nothing: final answer") + `</table>` +
+        (d.redo ? `<div class="if">This step had already been done and paid for before the process was killed.</div>` : "");
+    return `<b class="h">Step ${d.step} · tool call · ${d.name} · ${where}</b><div class="q">${esc(d.detail)}</div><table>` + row("When", when) + `</table>` +
+      (d.redo ? `<div class="if">This step had already been done before the process was killed.</div>` : "");
+  }
+
+  svg.selectAll(".step")
+    .on("mouseenter", function (ev, d) {
+      svg.classed("dim", true);
+      svg.selectAll(`.step[data-step="${d.step == null ? d.type : d.step}"]`).filter(e => e.type === d.type).classed("hl", true);
+      tip.html(html(d)).style("opacity", 1);
+    })
+    .on("mousemove", function (ev) {
+      const b = box.getBoundingClientRect(), tw = 354, th = tip.node().offsetHeight;
+      let px = ev.clientX - b.left + 14, py = ev.clientY - b.top + 14;
+      if (px + tw > b.width) px = ev.clientX - b.left - tw - 6;
+      if (py + th > b.height + 60) py = ev.clientY - b.top - th - 10;
+      tip.style("left", Math.max(0, px) + "px").style("top", py + "px");
+    })
+    .on("mouseleave", function () { svg.classed("dim", false); svg.selectAll(".step").classed("hl", false); tip.style("opacity", 0); });
+
+  // ---------- table view (static) ----------
+  const mr = (a, fmt) => a ? fmt(a.median) + (a.min === a.max ? "" : ` <span class="r">(${fmt(a.min)} to ${fmt(a.max)})</span>`) : "";
+  const order = ["original_stopped", "restart_from_scratch", "resume_from_log"];
+  const label = { original_stopped: `original run, killed after step ${STOP}`, restart_from_scratch: "restart from scratch", resume_from_log: "resume from event log" };
+  const drawnKey = new Set(drawnRows.map(d => `${d.model}|${d.caching}|${d.run}`));
+  let body = "";
+  DATA.configs.forEach(cfg => order.forEach((run, i) => {
+    const key = `${cfg.model}|${cfg.caching}|${run}`, a = K[key];
+    if (!a) return;
+    body += `<tr class="${i === 0 ? "first" : ""} ${drawnKey.has(key) ? "drawn" : ""}"><td>${cfg.model}</td><td>${cfg.caching}</td><td>${label[run]}</td><td>${a.n}</td>` +
+      `<td>${run === "original_stopped" ? "not finished" : mr(a.time_to_done_s, f1)}</td><td>${mr(a.time_to_stop_point_s, v => v < 1 ? f2(v) : f1(v))}</td>` +
+      `<td>${f0(a.input_tokens.median)}</td><td>${f0(a.cache_read_tokens.median)}</td><td>${f0(a.cache_write_tokens.median)}</td><td>${f0(a.output_tokens.median)}</td>` +
+      `<td>$${f4(a.cost_usd.median)}</td><td>${run === "restart_from_scratch" ? "$" + f4(a.redone_cost_usd.median) : "–"}</td></tr>`;
+  }));
+  document.getElementById("table").innerHTML =
+    `<table class="data"><caption>Median over the n processes in each row; times also show the range. Shaded rows are drawn in the chart. Times and tokens are observed; cost is computed at list price. Token counts and cost varied by under 2% within a row.</caption>` +
+    `<thead><tr><th>Model</th><th>Caching</th><th>Process</th><th>n</th><th>Seconds until done</th><th>Seconds until at the kill point</th>` +
+    `<th>Input tokens</th><th>read from cache</th><th>written to cache</th><th>Output tokens</th><th>Cost</th><th>Cost of steps 1 to ${STOP} again</th></tr></thead><tbody>${body}</tbody></table>`;
+
+  // ---------- footnotes ----------
+  const P = DATA.prices[DM], slow = d3.max(S.filter(d => d.type === "model_call"), d => d.duration_s), typ = d3.median(S.filter(d => d.type === "model_call"), d => d.duration_s);
+  const slowTrial = S.filter(d => d.type === "model_call").sort((a, b) => b.duration_s - a.duration_s)[0].trial;
+  document.getElementById("foot").innerHTML =
+    `<p><b>How to read it.</b> Each row is one process, drawn from the moment it was started. A step is one model call and the tool call it asked for. A model call's block is as wide as it took and as tall as it cost, so the area of pale blocks in the restart lane is money spent twice. Hover a step to see it in every row.</p>` +
+    `<p><b>What was measured.</b> The agent follows a chain of 8 vault look-ups, submits a total, then answers: ${nSteps} model calls and ${nSteps - 1} tool calls. It appends to an event log and syncs it to disk after every model response, tool result and step. ` +
+    `Each recovery gets its own fresh run, killed right after step ${STOP}. All ${DATA.checks.recoveries} recoveries on this model finished with the correct total, and all ${DATA.checks.replays} replays rebuilt the logged state exactly.</p>` +
+    `<p><b>What caching changed.</b> Time: nothing visible. Cost: the resumed run paid ${usd(Con.cost_usd.median)}, down from ${usd(Coff.cost_usd.median)}, because ${pct(Con.cache_read_tokens.median / Con.input_tokens.median)} of its input was read from the dead run's cache at $${f2(P.cache_read)} per million tokens, against $${f2(P.input)} uncached. ` +
+    `A restart also benefited, to ${usd(Bon.cost_usd.median)} from ${usd(Boff.cost_usd.median)}: it was started within seconds under the same run id, made the same calls, and so read the dead run's cached prompt for steps 1 to ${STOP}. That is the best case for a restart. After the 5-minute cache lifetime, or on a different path, it would pay about ${usd(DATA.cold_restart_cost)} ${TAG.c}.</p>` +
+    `<p><b>Limits.</b> One small task with a single forced path, ${nTrials} trials per condition, one day. In trial ${slowTrial} the API was slow for a while: calls took up to ${f1(slow)} s against a median of ${f1(typ)} s, with no retries. Those rows are kept. The log is a local file. The kill is clean, between two steps.</p>` +
+    `<p><b>Scale.</b> The recorded ${T.n_calls}-call WildClaw run that prompted this (<code>${T.task_id}</code>, in steps.csv) would re-buy about $${f2(T.cost_usd)} and ${f0(T.time_s)} s on a restart ${TAG.e}. That figure is read off its trace, not measured.</p>` +
+    `<p><b>Source.</b> experiment.csv, experiment_steps.csv and the raw event logs in experiment_logs/. Prices per million tokens for ${DM}: $${f2(P.input)} input, $${f2(P.output)} output, $${f2(P.cache_write)} cache write, $${f2(P.cache_read)} cache read, from <a href="${DATA.price_source}">Anthropic's pricing page</a>.</p>`;
+})();
+</script>
+</body>
+</html>
