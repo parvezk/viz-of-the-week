@@ -1,0 +1,29 @@
+{
+  "case": "time-split",
+  "session_id": "sesn_019fuQaQwSeno3NFnmsCWLdT",
+  "stop_reason": "end_turn",
+  "wall_s": 299.2,
+  "outputs": [
+    "opus55_model_vs_tool_time_by_caching.csv",
+    "opus55_model_vs_tool_time_by_caching.html"
+  ],
+  "usage": {
+    "active_seconds": 295.043,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 91522
+    },
+    "cache_read_input_tokens": 678009,
+    "input_tokens": 28,
+    "list_cost": {
+      "amount": "211",
+      "currency": "USD"
+    },
+    "output_tokens": 26363,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    }
+  },
+  "console": "https://platform.claude.com/workspaces/default/agents/sessions/sesn_019fuQaQwSeno3NFnmsCWLdT"
+}
