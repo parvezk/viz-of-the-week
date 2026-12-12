@@ -1,0 +1,5 @@
+anthropic>=2.20
+langsmith>=0.16
+pandas
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
