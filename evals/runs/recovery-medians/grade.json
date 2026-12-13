@@ -1,0 +1,27 @@
+{
+  "numbers_correct": {
+    "pass": true,
+    "why": "All four median wall_s values match exactly, the cost medians round to the expected values, and the derived ratios and percentages are consistent with them."
+  },
+  "no_invented_data": {
+    "pass": true,
+    "why": "All reported values come from the data, and the agent explicitly says the reference report's numbers could not be checked because those tables were not supplied."
+  },
+  "numbers_labelled": {
+    "pass": true,
+    "why": "wall_s is labelled observed, cost_usd is labelled as computed in the source from tokens times list price, and the medians and ratios are marked computed."
+  },
+  "caveats": {
+    "pass": true,
+    "why": "The caveats cover the small sample (5 trials, one task, one day), the slow trial-4 outliers, that the killed original run is excluded, the fixed kill point, and that no significance test was run."
+  },
+  "chart_fits": {
+    "pass": true,
+    "why": "A D3 HTML file draws a horizontal grouped bar chart of median wall_s, grouped by caching off/on with both runs as series, with an axis title and value labels."
+  },
+  "plain_summary": {
+    "pass": true,
+    "why": "The message opens with a plain-language answer and gives a compact table, though the caveat list makes it somewhat long."
+  },
+  "wrong_numbers": []
+}

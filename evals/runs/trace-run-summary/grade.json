@@ -1,0 +1,27 @@
+{
+  "numbers_correct": {
+    "pass": true,
+    "why": "All per-run counts and costs match the expected facts after rounding, and the derived figures check out: totals 180/193/9/$46.67, $34.98 (75%), and $0.49 vs $0.34 per completed call."
+  },
+  "no_invented_data": {
+    "pass": true,
+    "why": "Every value comes from steps.csv, and the unverifiable reference-report discrepancy is flagged as unconfirmed rather than asserted."
+  },
+  "numbers_labelled": {
+    "pass": true,
+    "why": "The message and chart notes label counts and sums as computed and per-call cost_usd as observed, and derived ratios carry a '(computed)' tag."
+  },
+  "caveats": {
+    "pass": true,
+    "why": "It states that the failed last call has no cost, that tool errors are a lower bound, and that one run per task is a small sample."
+  },
+  "chart_fits": {
+    "pass": true,
+    "why": "The saved D3 HTML chart is a small multiple with one row per run and titled panels for model calls, tool calls, tool errors and cost, with tick axes and a table toggle."
+  },
+  "plain_summary": {
+    "pass": true,
+    "why": "Plain language with the table and key findings up front, though it runs somewhat long with cleaning and reference-check notes."
+  },
+  "wrong_numbers": []
+}

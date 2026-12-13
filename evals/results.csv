@@ -1,0 +1,6 @@
+case,session_id,agent_list_cost,wall_s,numbers_correct,no_invented_data,numbers_labelled,caveats,chart_fits,plain_summary,html_chart_saved,chart_self_contained,passed,of,wrong_numbers
+recovery-medians,sesn_0186FiM4YJYeFMMaSX18gxwN,182,269.8,True,True,True,True,True,True,True,True,6,6,
+trace-run-summary,sesn_017acfWzgGY3pR2Se576JLTb,225,442.7,True,True,True,True,True,True,True,True,6,6,
+tool-mix,sesn_01Y23UoEyQmKjvYcTqvH9y8T,159,313.0,True,True,True,True,True,True,True,True,6,6,
+time-split,sesn_019fuQaQwSeno3NFnmsCWLdT,211,299.2,True,True,True,True,True,True,True,True,6,6,
+missing-field,sesn_01JzPdKSVfjQXS8pqrkhUCnN,37,111.7,True,True,True,True,True,True,False,False,6,6,

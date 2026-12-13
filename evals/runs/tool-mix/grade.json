@@ -1,0 +1,27 @@
+{
+  "numbers_correct": {
+    "pass": true,
+    "why": "All counts (exec 115, web_fetch 31, web_search 18, read 14, process 8, write 4, edit 2, image 1), the 193 total and every share match the expected facts, and derived figures (49 calls = 25.4%, 29 calls = 15.0%) are arithmetically correct."
+  },
+  "no_invented_data": {
+    "pass": true,
+    "why": "Extra figures (runs per tool, 9 tool errors, 381 rows) are presented as computed from steps.csv, and nothing contradicts the data or appears fabricated."
+  },
+  "numbers_labelled": {
+    "pass": true,
+    "why": "The message and the chart notes state that tool names are observed in the traces and that counts, shares and the runs column are computed."
+  },
+  "caveats": {
+    "pass": true,
+    "why": "It notes the small sample of six runs of one model, that every run was cut short, that error calls are counted, and that parallel calls are counted individually."
+  },
+  "chart_fits": {
+    "pass": true,
+    "why": "A self-contained D3 HTML file draws a horizontal bar chart of the eight tools sorted by count, with category labels, a 'Tool calls (count)' axis title, and count and share value labels."
+  },
+  "plain_summary": {
+    "pass": true,
+    "why": "It opens with a plain-language answer and one table; it is somewhat longer than ideal because of the side notes on file location and the reference report, but it remains clear and on task."
+  },
+  "wrong_numbers": []
+}

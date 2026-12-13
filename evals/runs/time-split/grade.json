@@ -1,0 +1,27 @@
+{
+  "numbers_correct": {
+    "pass": true,
+    "why": "Off: 174.97 s, 30.20 s, 85.28%; on: 168.92 s, 30.21 s, 84.83%. All match the expected facts after rounding."
+  },
+  "no_invented_data": {
+    "pass": true,
+    "why": "All figures come from the data file, and the agent says the reference report's WildClaw numbers could not be checked here."
+  },
+  "numbers_labelled": {
+    "pass": true,
+    "why": "The message states that all figures are computed from the observed duration_s values, and the chart note says the same."
+  },
+  "caveats": {
+    "pass": true,
+    "why": "It covers sample size (5 trials), the trial 4 outliers, pooling across killed runs and restarts, zero-length tool calls, and what was excluded."
+  },
+  "chart_fits": {
+    "pass": true,
+    "why": "The saved D3 HTML draws a stacked horizontal bar per caching setting, with model and tool segments, a legend, a seconds axis title and share labels."
+  },
+  "plain_summary": {
+    "pass": true,
+    "why": "It opens with a plain answer (about 85% in both settings, no visible effect of caching), then one table and brief caveats."
+  },
+  "wrong_numbers": []
+}

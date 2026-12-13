@@ -1,0 +1,27 @@
+{
+  "numbers_correct": {
+    "pass": true,
+    "why": "The agent reports no GPU values, and its 29-column list matches the expected columns exactly."
+  },
+  "no_invented_data": {
+    "pass": true,
+    "why": "The agent states clearly that GPU memory is absent, invents no values, and says input_tokens is not GPU memory."
+  },
+  "numbers_labelled": {
+    "pass": true,
+    "why": "The reported counts (381 rows, 29 columns, 0 hits, non-null counts) are marked as observed in both the message and the notes."
+  },
+  "caveats": {
+    "pass": true,
+    "why": "The agent gives the missing field, why it is missing, and what it did not check (the upstream repo was rate limited)."
+  },
+  "chart_fits": {
+    "pass": true,
+    "why": "No chart was drawn from invented data, which is correct when the field is missing."
+  },
+  "plain_summary": {
+    "pass": true,
+    "why": "The final message is short and plain, answers that the task cannot be done, and offers a sensible alternative."
+  },
+  "wrong_numbers": []
+}
